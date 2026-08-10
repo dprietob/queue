@@ -146,6 +146,32 @@ namespace Queue.Groups {
                         .printf(selector));
                 }
             }
+
+            // We also apply styling for drag-and-drop reordering of tasks.
+
+            // First, we cancel the default styling from this line:
+            // https://gitlab.gnome.org/GNOME/gtk/-/blob/55fde92174e23c1abe287e4d8879f47f9d6b14cc/gtk/theme/Default/_common.scss#L4391
+
+            stylesheet.append("""
+                .upper-drop, .lower-drop {
+                  box-shadow: none;
+                }
+            """);
+
+            // We play we margins to show indicators of where dragged tasks are
+            // going to land. We define CSS rules here and we apply classes to
+            // task rows in the drag-and-drop handlers.
+
+            stylesheet.append("""
+                .upper-drop:not(.drag-source) {
+                  border-top: solid 2px var(--accent-bg-color);
+                }
+
+                .lower-drop:not(.drag-source) {
+                  border-bottom: solid 2px var(--accent-bg-color);
+                }
+            """);
+
             color_provider.load_from_string(stylesheet.str);
         }
     }
