@@ -36,6 +36,10 @@
     </section>
     <section>
       <item>
+        <attribute name="label" translatable="yes">Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
         <attribute name="label" translatable="yes">About Queue</attribute>
         <attribute name="action">app.about</attribute>
       </item>

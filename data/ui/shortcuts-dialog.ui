@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.9"/>
+  <object class="AdwShortcutsDialog" id="shortcuts_dialog">
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">General</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Keyboard Shortcuts</property>
+            <property name="action-name">app.shortcuts</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Quit</property>
+            <property name="action-name">app.quit</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Groups</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">New Group</property>
+            <property name="action-name">win.new-group</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Next Group</property>
+            <property name="action-name">win.next-group</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Previous Group</property>
+            <property name="action-name">win.previous-group</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Tasks</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">New Task</property>
+            <property name="action-name">win.new-task</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Search Tasks</property>
+            <property name="action-name">win.search</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Show All Tasks</property>
+            <property name="action-name">win.filter-all</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Show Pending Tasks</property>
+            <property name="action-name">win.filter-pending</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Show Completed Tasks</property>
+            <property name="action-name">win.filter-completed</property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwShortcutsSection">
+        <property name="title" translatable="yes">Backup</property>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Export Backup</property>
+            <property name="action-name">win.export-backup</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <property name="title" translatable="yes">Restore Backup</property>
+            <property name="action-name">win.import-backup</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

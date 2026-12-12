@@ -59,6 +59,126 @@ namespace Queue {
             var import_action = new SimpleAction("import-backup", null);
             import_action.activate.connect(() => on_import_backup());
             add_action(import_action);
+
+            var new_task_action = new SimpleAction("new-task", null);
+            new_task_action.activate.connect(() => on_new_task_shortcut());
+            add_action(new_task_action);
+
+            var new_group_action = new SimpleAction("new-group", null);
+            new_group_action.activate.connect(() => on_new_group_shortcut());
+            add_action(new_group_action);
+
+            var search_action = new SimpleAction("search", null);
+            search_action.activate.connect(() => on_search_shortcut());
+            add_action(search_action);
+
+            var next_group_action = new SimpleAction("next-group", null);
+            next_group_action.activate.connect(() => on_next_group_shortcut());
+            add_action(next_group_action);
+
+            var previous_group_action = new SimpleAction("previous-group", null);
+            previous_group_action.activate.connect(() => on_previous_group_shortcut());
+            add_action(previous_group_action);
+
+            var filter_all_action = new SimpleAction("filter-all", null);
+            filter_all_action.activate.connect(() => on_filter_all_shortcut());
+            add_action(filter_all_action);
+
+            var filter_pending_action = new SimpleAction("filter-pending", null);
+            filter_pending_action.activate.connect(() => on_filter_pending_shortcut());
+            add_action(filter_pending_action);
+
+            var filter_completed_action = new SimpleAction("filter-completed", null);
+            filter_completed_action.activate.connect(() => on_filter_completed_shortcut());
+            add_action(filter_completed_action);
+
+            var application = (Gtk.Application) this.application;
+            application.set_accels_for_action("win.export-backup", { "<Control><Shift>e" });
+            application.set_accels_for_action("win.import-backup", { "<Control><Shift>i" });
+            application.set_accels_for_action("win.new-task", { "<Control>n" });
+            application.set_accels_for_action("win.new-group", { "<Control><Shift>n" });
+            application.set_accels_for_action("win.search", { "<Control>f" });
+            application.set_accels_for_action("win.next-group", { "<Control>Page_Down" });
+            application.set_accels_for_action("win.previous-group", { "<Control>Page_Up" });
+            application.set_accels_for_action("win.filter-all", { "<Control>1" });
+            application.set_accels_for_action("win.filter-pending", { "<Control>2" });
+            application.set_accels_for_action("win.filter-completed", { "<Control>3" });
+        }
+
+        // Window accelerators keep firing while an Adw.Dialog is presented, so
+        // shortcuts are ignored in that case to avoid stacking dialogs or
+        // stealing keys from their text fields.
+        private bool has_visible_dialog()
+        {
+            return get_visible_dialog() != null;
+        }
+
+        private bool can_use_group_shortcut()
+        {
+            if (has_visible_dialog()) {
+                return false;
+            }
+            if (panel.has_group()) {
+                return true;
+            }
+            toast_overlay.add_toast(new Adw.Toast(_("Select a group first.")));
+            return false;
+        }
+
+        private void on_new_task_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                on_create_task();
+            }
+        }
+
+        private void on_new_group_shortcut()
+        {
+            if (!has_visible_dialog()) {
+                on_create_group();
+            }
+        }
+
+        private void on_search_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                panel.focus_search();
+            }
+        }
+
+        private void on_next_group_shortcut()
+        {
+            if (!has_visible_dialog()) {
+                sidebar.select_next_group();
+            }
+        }
+
+        private void on_previous_group_shortcut()
+        {
+            if (!has_visible_dialog()) {
+                sidebar.select_previous_group();
+            }
+        }
+
+        private void on_filter_all_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                panel.show_all_tasks();
+            }
+        }
+
+        private void on_filter_pending_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                panel.show_pending_tasks();
+            }
+        }
+
+        private void on_filter_completed_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                panel.show_completed_tasks();
+            }
         }
 
         private void connect_signals()
@@ -310,6 +430,10 @@ namespace Queue {
 
         private void on_export_backup()
         {
+            if (has_visible_dialog()) {
+                return;
+            }
+
             var dialog = new Gtk.FileDialog() {
                 title = _("Export Backup"),
                 initial_name = "queue-backup.json"
@@ -337,6 +461,10 @@ namespace Queue {
 
         private void on_import_backup()
         {
+            if (has_visible_dialog()) {
+                return;
+            }
+
             var dialog = new Gtk.FileDialog() {
                 title = _("Restore Backup")
             };

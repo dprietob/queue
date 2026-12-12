@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: queue\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 01:08+0200\n"
+"POT-Creation-Date: 2026-06-30 01:14+0200\n"
 "PO-Revision-Date: 2026-06-29 19:34+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,92 +17,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Window.vala:84 src/modules/Groups/ui/group-sidebar.ui:62
+#: src/Window.vala:124
+#, fuzzy
+msgid "Select a group first."
+msgstr "Επιλέξτε μια ομάδα για να δείτε τις εργασίες της."
+
+#: src/Window.vala:204 src/modules/Groups/ui/group-sidebar.ui:66
+#: data/ui/shortcuts-dialog.ui:28
 msgid "New Group"
 msgstr "Νέα ομάδα"
 
-#: src/Window.vala:95
+#: src/Window.vala:215
 msgid "Edit Group"
 msgstr "Επεξεργασία ομάδας"
 
-#: src/Window.vala:102
+#: src/Window.vala:222
 #, c-format
 msgid "\"%s\" and all of its tasks will be permanently deleted."
 msgstr "Η ομάδα \"%s\" και όλες οι εργασίες της θα διαγραφούν οριστικά."
 
-#: src/Window.vala:104
+#: src/Window.vala:224
 msgid "Delete Group?"
 msgstr "Διαγραφή ομάδας;"
 
-#: src/Window.vala:115 src/modules/Tasks/ui/task-list-panel.ui:36
-#: src/modules/Tasks/ui/task-list-panel.ui:80
+#: src/Window.vala:235 src/modules/Tasks/ui/task-list-panel.ui:36
+#: src/modules/Tasks/ui/task-list-panel.ui:80 data/ui/shortcuts-dialog.ui:51
 msgid "New Task"
 msgstr "Νέα εργασία"
 
-#: src/Window.vala:122
+#: src/Window.vala:242
 msgid "Edit Task"
 msgstr "Επεξεργασία εργασίας"
 
-#: src/Window.vala:130
+#: src/Window.vala:250
 #, c-format
 msgid "\"%s\" will be permanently deleted."
 msgstr "Η εργασία \"%s\" θα διαγραφεί οριστικά."
 
-#: src/Window.vala:131
+#: src/Window.vala:251
 msgid "Delete Task?"
 msgstr "Διαγραφή εργασίας;"
 
-#: src/Window.vala:162
+#: src/Window.vala:282
 msgid "Group name"
 msgstr "Όνομα ομάδας"
 
-#: src/Window.vala:181
+#: src/Window.vala:301
 msgid "Color"
 msgstr "Χρώμα"
 
-#: src/Window.vala:186 src/Window.vala:259 src/Window.vala:297
-#: src/Window.vala:362
+#: src/Window.vala:306 src/Window.vala:379 src/Window.vala:417
+#: src/Window.vala:490
 msgid "Cancel"
 msgstr "Άκυρο"
 
-#: src/Window.vala:187 src/Window.vala:260
+#: src/Window.vala:307 src/Window.vala:380
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: src/Window.vala:239
+#: src/Window.vala:359
 msgid "Title"
 msgstr "Τίτλος"
 
-#: src/Window.vala:254 src/modules/Tasks/ui/task-row.ui:55
+#: src/Window.vala:374 src/modules/Tasks/ui/task-row.ui:55
 msgid "Important"
 msgstr "Σημαντικό"
 
-#: src/Window.vala:298 src/modules/Groups/ui/group-row.ui:59
+#: src/Window.vala:418 src/modules/Groups/ui/group-row.ui:59
 #: src/modules/Tasks/ui/task-row.ui:101
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/Window.vala:314
+#: src/Window.vala:438 data/ui/shortcuts-dialog.ui:86
 msgid "Export Backup"
 msgstr "Εξαγωγή αντιγράφου ασφαλείας"
 
-#: src/Window.vala:326
+#: src/Window.vala:450
 msgid "Exporting Backup…"
 msgstr "Εξαγωγή αντιγράφου ασφαλείας…"
 
-#: src/Window.vala:333
+#: src/Window.vala:457
 msgid "Backup exported."
 msgstr "Το αντίγραφο ασφαλείας εξήχθη."
 
-#: src/Window.vala:341
+#: src/Window.vala:469 data/ui/shortcuts-dialog.ui:92
 msgid "Restore Backup"
 msgstr "Επαναφορά αντιγράφου ασφαλείας"
 
-#: src/Window.vala:358
+#: src/Window.vala:486
 msgid "Restore Backup?"
 msgstr "Επαναφορά αντιγράφου ασφαλείας;"
 
-#: src/Window.vala:360
+#: src/Window.vala:488
 msgid ""
 "All current groups and tasks will be permanently deleted and replaced with "
 "the contents of the backup file."
@@ -110,15 +116,15 @@ msgstr ""
 "Όλες οι τρέχουσες ομάδες και εργασίες θα διαγραφούν οριστικά και θα "
 "αντικατασταθούν με το περιεχόμενο του αρχείου αντιγράφου ασφαλείας."
 
-#: src/Window.vala:363
+#: src/Window.vala:491
 msgid "Delete and Restore"
 msgstr "Διαγραφή και επαναφορά"
 
-#: src/Window.vala:374
+#: src/Window.vala:502
 msgid "Restoring Backup…"
 msgstr "Επαναφορά αντιγράφου ασφαλείας…"
 
-#: src/Window.vala:385
+#: src/Window.vala:513
 msgid "Backup restored."
 msgstr "Το αντίγραφο ασφαλείας επαναφέρθηκε."
 
@@ -151,7 +157,7 @@ msgstr "Φωτεινό"
 msgid "Dark"
 msgstr "Σκούρο"
 
-#: src/modules/Groups/ui/group-sidebar.ui:26
+#: src/modules/Groups/ui/group-sidebar.ui:26 data/ui/shortcuts-dialog.ui:83
 msgid "Backup"
 msgstr "Αντίγραφο ασφαλείας"
 
@@ -163,15 +169,19 @@ msgstr "Εξαγωγή αντιγράφου ασφαλείας…"
 msgid "Restore Backup…"
 msgstr "Επαναφορά αντιγράφου ασφαλείας…"
 
-#: src/modules/Groups/ui/group-sidebar.ui:39
+#: src/modules/Groups/ui/group-sidebar.ui:39 data/ui/shortcuts-dialog.ui:11
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/modules/Groups/ui/group-sidebar.ui:43
 msgid "About Queue"
 msgstr "Σχετικά με το Queue"
 
-#: src/modules/Groups/ui/group-sidebar.ui:45
+#: src/modules/Groups/ui/group-sidebar.ui:49 data/ui/shortcuts-dialog.ui:25
 msgid "Groups"
 msgstr "Ομάδες"
 
-#: src/modules/Groups/ui/group-sidebar.ui:54
+#: src/modules/Groups/ui/group-sidebar.ui:58
 msgid "Main Menu"
 msgstr "Κύριο μενού"
 
@@ -202,31 +212,31 @@ msgid "The description must be at most %d characters."
 msgstr "Η περιγραφή πρέπει να έχει το πολύ %d χαρακτήρες."
 
 #: src/modules/Tasks/ui/TaskListPanel.vala:83
-#: src/modules/Tasks/ui/task-list-panel.ui:6
+#: src/modules/Tasks/ui/task-list-panel.ui:6 data/ui/shortcuts-dialog.ui:48
 msgid "Tasks"
 msgstr "Εργασίες"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:158
+#: src/modules/Tasks/ui/TaskListPanel.vala:185
 #, c-format
 msgid "Total: %u"
 msgstr "Σύνολο: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:159
+#: src/modules/Tasks/ui/TaskListPanel.vala:186
 #, c-format
 msgid "Pending: %u"
 msgstr "Σε εκκρεμότητα: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:160
+#: src/modules/Tasks/ui/TaskListPanel.vala:187
 #, c-format
 msgid "Completed: %u"
 msgstr "Ολοκληρωμένες: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:161
+#: src/modules/Tasks/ui/TaskListPanel.vala:188
 #, c-format
 msgid "Important: %u"
 msgstr "Σημαντικές: %u"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:14
+#: src/modules/Tasks/ui/task-list-panel.ui:14 data/ui/shortcuts-dialog.ui:57
 msgid "Search Tasks"
 msgstr "Αναζήτηση εργασιών"
 
@@ -455,6 +465,38 @@ msgstr ""
 #: data/io.github.dprietob.queue.metainfo.xml.in:77
 msgid "Initial release."
 msgstr "Αρχική έκδοση."
+
+#: data/ui/shortcuts-dialog.ui:8
+msgid "General"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:17
+msgid "Quit"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:34
+#, fuzzy
+msgid "Next Group"
+msgstr "Νέα ομάδα"
+
+#: data/ui/shortcuts-dialog.ui:40
+#, fuzzy
+msgid "Previous Group"
+msgstr "Νέα ομάδα"
+
+#: data/ui/shortcuts-dialog.ui:63
+#, fuzzy
+msgid "Show All Tasks"
+msgstr "Αναζήτηση εργασιών"
+
+#: data/ui/shortcuts-dialog.ui:69
+msgid "Show Pending Tasks"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:75
+#, fuzzy
+msgid "Show Completed Tasks"
+msgstr "Ολοκληρωμένες"
 
 #~ msgid "Restart Queue to apply the new language."
 #~ msgstr "Επανεκκινήστε το Queue για να εφαρμοστεί η νέα γλώσσα."

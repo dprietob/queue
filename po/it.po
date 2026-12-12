@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: queue 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 01:08+0200\n"
+"POT-Creation-Date: 2026-06-30 01:14+0200\n"
 "PO-Revision-Date: 2026-06-27 00:00+0000\n"
 "Last-Translator: Daniel Prieto\n"
 "Language-Team: Italian\n"
@@ -16,92 +16,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Window.vala:84 src/modules/Groups/ui/group-sidebar.ui:62
+#: src/Window.vala:124
+#, fuzzy
+msgid "Select a group first."
+msgstr "Seleziona un gruppo per vedere le sue attività."
+
+#: src/Window.vala:204 src/modules/Groups/ui/group-sidebar.ui:66
+#: data/ui/shortcuts-dialog.ui:28
 msgid "New Group"
 msgstr "Nuovo gruppo"
 
-#: src/Window.vala:95
+#: src/Window.vala:215
 msgid "Edit Group"
 msgstr "Modifica gruppo"
 
-#: src/Window.vala:102
+#: src/Window.vala:222
 #, c-format
 msgid "\"%s\" and all of its tasks will be permanently deleted."
 msgstr "«%s» e tutte le sue attività verranno eliminati definitivamente."
 
-#: src/Window.vala:104
+#: src/Window.vala:224
 msgid "Delete Group?"
 msgstr "Eliminare il gruppo?"
 
-#: src/Window.vala:115 src/modules/Tasks/ui/task-list-panel.ui:36
-#: src/modules/Tasks/ui/task-list-panel.ui:80
+#: src/Window.vala:235 src/modules/Tasks/ui/task-list-panel.ui:36
+#: src/modules/Tasks/ui/task-list-panel.ui:80 data/ui/shortcuts-dialog.ui:51
 msgid "New Task"
 msgstr "Nuova attività"
 
-#: src/Window.vala:122
+#: src/Window.vala:242
 msgid "Edit Task"
 msgstr "Modifica attività"
 
-#: src/Window.vala:130
+#: src/Window.vala:250
 #, c-format
 msgid "\"%s\" will be permanently deleted."
 msgstr "«%s» verrà eliminata definitivamente."
 
-#: src/Window.vala:131
+#: src/Window.vala:251
 msgid "Delete Task?"
 msgstr "Eliminare l’attività?"
 
-#: src/Window.vala:162
+#: src/Window.vala:282
 msgid "Group name"
 msgstr "Nome del gruppo"
 
-#: src/Window.vala:181
+#: src/Window.vala:301
 msgid "Color"
 msgstr "Colore"
 
-#: src/Window.vala:186 src/Window.vala:259 src/Window.vala:297
-#: src/Window.vala:362
+#: src/Window.vala:306 src/Window.vala:379 src/Window.vala:417
+#: src/Window.vala:490
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/Window.vala:187 src/Window.vala:260
+#: src/Window.vala:307 src/Window.vala:380
 msgid "Save"
 msgstr "Salva"
 
-#: src/Window.vala:239
+#: src/Window.vala:359
 msgid "Title"
 msgstr "Titolo"
 
-#: src/Window.vala:254 src/modules/Tasks/ui/task-row.ui:55
+#: src/Window.vala:374 src/modules/Tasks/ui/task-row.ui:55
 msgid "Important"
 msgstr "Importante"
 
-#: src/Window.vala:298 src/modules/Groups/ui/group-row.ui:59
+#: src/Window.vala:418 src/modules/Groups/ui/group-row.ui:59
 #: src/modules/Tasks/ui/task-row.ui:101
 msgid "Delete"
 msgstr "Elimina"
 
-#: src/Window.vala:314
+#: src/Window.vala:438 data/ui/shortcuts-dialog.ui:86
 msgid "Export Backup"
 msgstr "Esporta backup"
 
-#: src/Window.vala:326
+#: src/Window.vala:450
 msgid "Exporting Backup…"
 msgstr "Esportazione del backup…"
 
-#: src/Window.vala:333
+#: src/Window.vala:457
 msgid "Backup exported."
 msgstr "Backup esportato."
 
-#: src/Window.vala:341
+#: src/Window.vala:469 data/ui/shortcuts-dialog.ui:92
 msgid "Restore Backup"
 msgstr "Ripristina backup"
 
-#: src/Window.vala:358
+#: src/Window.vala:486
 msgid "Restore Backup?"
 msgstr "Ripristinare il backup?"
 
-#: src/Window.vala:360
+#: src/Window.vala:488
 msgid ""
 "All current groups and tasks will be permanently deleted and replaced with "
 "the contents of the backup file."
@@ -109,15 +115,15 @@ msgstr ""
 "Tutti i gruppi e le attività attuali verranno eliminati definitivamente e "
 "sostituiti con il contenuto del file di backup."
 
-#: src/Window.vala:363
+#: src/Window.vala:491
 msgid "Delete and Restore"
 msgstr "Elimina e ripristina"
 
-#: src/Window.vala:374
+#: src/Window.vala:502
 msgid "Restoring Backup…"
 msgstr "Ripristino del backup…"
 
-#: src/Window.vala:385
+#: src/Window.vala:513
 msgid "Backup restored."
 msgstr "Backup ripristinato."
 
@@ -150,7 +156,7 @@ msgstr "Chiaro"
 msgid "Dark"
 msgstr "Scuro"
 
-#: src/modules/Groups/ui/group-sidebar.ui:26
+#: src/modules/Groups/ui/group-sidebar.ui:26 data/ui/shortcuts-dialog.ui:83
 msgid "Backup"
 msgstr "Backup"
 
@@ -162,15 +168,19 @@ msgstr "Esporta backup…"
 msgid "Restore Backup…"
 msgstr "Ripristina backup…"
 
-#: src/modules/Groups/ui/group-sidebar.ui:39
+#: src/modules/Groups/ui/group-sidebar.ui:39 data/ui/shortcuts-dialog.ui:11
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/modules/Groups/ui/group-sidebar.ui:43
 msgid "About Queue"
 msgstr "Informazioni su Queue"
 
-#: src/modules/Groups/ui/group-sidebar.ui:45
+#: src/modules/Groups/ui/group-sidebar.ui:49 data/ui/shortcuts-dialog.ui:25
 msgid "Groups"
 msgstr "Gruppi"
 
-#: src/modules/Groups/ui/group-sidebar.ui:54
+#: src/modules/Groups/ui/group-sidebar.ui:58
 msgid "Main Menu"
 msgstr "Menu principale"
 
@@ -201,31 +211,31 @@ msgid "The description must be at most %d characters."
 msgstr "La descrizione deve contenere al massimo %d caratteri."
 
 #: src/modules/Tasks/ui/TaskListPanel.vala:83
-#: src/modules/Tasks/ui/task-list-panel.ui:6
+#: src/modules/Tasks/ui/task-list-panel.ui:6 data/ui/shortcuts-dialog.ui:48
 msgid "Tasks"
 msgstr "Attività"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:158
+#: src/modules/Tasks/ui/TaskListPanel.vala:185
 #, c-format
 msgid "Total: %u"
 msgstr "Totale: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:159
+#: src/modules/Tasks/ui/TaskListPanel.vala:186
 #, c-format
 msgid "Pending: %u"
 msgstr "In sospeso: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:160
+#: src/modules/Tasks/ui/TaskListPanel.vala:187
 #, c-format
 msgid "Completed: %u"
 msgstr "Completate: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:161
+#: src/modules/Tasks/ui/TaskListPanel.vala:188
 #, c-format
 msgid "Important: %u"
 msgstr "Importanti: %u"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:14
+#: src/modules/Tasks/ui/task-list-panel.ui:14 data/ui/shortcuts-dialog.ui:57
 msgid "Search Tasks"
 msgstr "Cerca attività"
 
@@ -453,6 +463,38 @@ msgstr ""
 #: data/io.github.dprietob.queue.metainfo.xml.in:77
 msgid "Initial release."
 msgstr "Versione iniziale."
+
+#: data/ui/shortcuts-dialog.ui:8
+msgid "General"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:17
+msgid "Quit"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:34
+#, fuzzy
+msgid "Next Group"
+msgstr "Nuovo gruppo"
+
+#: data/ui/shortcuts-dialog.ui:40
+#, fuzzy
+msgid "Previous Group"
+msgstr "Nuovo gruppo"
+
+#: data/ui/shortcuts-dialog.ui:63
+#, fuzzy
+msgid "Show All Tasks"
+msgstr "Cerca attività"
+
+#: data/ui/shortcuts-dialog.ui:69
+msgid "Show Pending Tasks"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:75
+#, fuzzy
+msgid "Show Completed Tasks"
+msgstr "Completate"
 
 #~ msgid "Restart Queue to apply the new language."
 #~ msgstr "Riavvia Queue per applicare la nuova lingua."
