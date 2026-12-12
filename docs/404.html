@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Queue</title>
+  <meta name="description" content="The page you were looking for could not be found.">
+  <link rel="icon" href="assets/img/queue-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        mode = localStorage.getItem('queue-theme') || 'system';
+      } catch (error) {}
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'system') {
+        mode = 'system';
+      }
+      var resolved = mode;
+      if (mode === 'system') {
+        resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.themeChoice = mode;
+      document.documentElement.dataset.theme = resolved;
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Queue home">
+        <img src="assets/img/queue-icon.svg" alt="" width="32" height="32">
+        <span>Queue</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="not-found" id="main">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>This page isn't in the queue.</h1>
+      <p>The page you were looking for could not be found. Head back to the task manager.</p>
+      <a class="button button-primary button-large" href="./">Back to Queue</a>
+    </div>
+  </main>
+</body>
+</html>
