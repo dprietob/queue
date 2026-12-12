@@ -1345,6 +1345,91 @@ h2 {
   text-underline-offset: 3px;
 }
 
+/* --- More apps ---------------------------------------------------------- */
+
+.more-apps {
+  border-top: 1px solid var(--border);
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.app-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.app-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-body h3 {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.app-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.app-arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition:
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.app-card:hover .app-arrow {
+  color: var(--link);
+  transform: translateX(3px);
+}
+
 /* --- Footer ------------------------------------------------------------- */
 
 .site-footer {
@@ -1452,16 +1537,16 @@ h2 {
 
 .reveal-ready {
   opacity: 0;
-  transform: translateY(16px);
+  translate: 0 16px;
   transition:
     opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
+    translate 0.6s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal-ready.is-visible {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
 }
 
 .feature-card:nth-child(2) {
@@ -1683,6 +1768,10 @@ h2 {
     margin-left: auto;
   }
 
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -1706,6 +1795,17 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .app-card {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1727,7 +1827,8 @@ h2 {
   }
 
   .button:hover,
-  .feature-card:hover {
+  .feature-card:hover,
+  .app-card:hover {
     transform: none;
   }
 }
