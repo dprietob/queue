@@ -15,10 +15,24 @@ if desktop_file_validate.found()
   )
 endif
 
-metainfo_file = i18n.merge_file(
+metainfo_localized = i18n.merge_file(
   input: 'io.github.dprietob.queue.metainfo.xml.in',
-  output: 'io.github.dprietob.queue.metainfo.xml',
+  output: 'io.github.dprietob.queue.metainfo.xml.localized',
   po_dir: '../po',
+)
+
+# msgfmt keeps the translatable attributes in the merged XML, but AppStream
+# only allows xml:lang on description markup. Strip them before installing.
+metainfo_file = custom_target(
+  'metainfo',
+  input: metainfo_localized,
+  output: 'io.github.dprietob.queue.metainfo.xml',
+  command: [
+    find_program('python3'),
+    files('strip-translatable.py'),
+    '@INPUT@',
+    '@OUTPUT@',
+  ],
   install: true,
   install_dir: get_option('datadir') / 'metainfo',
 )
