@@ -524,7 +524,14 @@ namespace Queue {
                 } catch (Error error) {
                     return;
                 }
-                confirm_restore(file);
+
+                // With no existing groups there is nothing to replace, so the
+                // backup can be restored without the destructive warning.
+                if (group_controller.groups.get_n_items() == 0) {
+                    restore_backup(file);
+                } else {
+                    confirm_restore(file);
+                }
             });
         }
 
@@ -546,23 +553,28 @@ namespace Queue {
                 if (response != "restore") {
                     return;
                 }
-
-                var progress_bar = new Gtk.ProgressBar();
-                var progress_dialog = build_progress_dialog(_("Restoring Backup…"), progress_bar);
-                progress_dialog.present(this);
-
-                backup_controller.import(file,
-                (fraction) => progress_bar.fraction = fraction,
-                (import_error) => {
-                    progress_dialog.force_close();
-                    if (import_error == null) {
-                        group_controller.load();
-                        panel.show_empty();
-                    }
-                    report_backup(import_error, _("Backup restored."));
-                });
+                restore_backup(file);
             });
             dialog.present(this);
+        }
+
+        // Replaces all data with the backup contents, reporting progress.
+        private void restore_backup(File file)
+        {
+            var progress_bar = new Gtk.ProgressBar();
+            var progress_dialog = build_progress_dialog(_("Restoring Backup…"), progress_bar);
+            progress_dialog.present(this);
+
+            backup_controller.import(file,
+                (fraction) => progress_bar.fraction = fraction,
+                (import_error) => {
+                progress_dialog.force_close();
+                if (import_error == null) {
+                    group_controller.load();
+                    panel.show_empty();
+                }
+                report_backup(import_error, _("Backup restored."));
+            });
         }
 
         // Builds a non-dismissable dialog showing a progress bar for a backup
