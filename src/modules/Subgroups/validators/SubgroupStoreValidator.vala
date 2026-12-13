@@ -1,0 +1,65 @@
+namespace Queue.Subgroups {
+
+    // Validates the data used to create or rename a subgroup. The names of the
+    // other subgroups in the same group are provided to reject duplicates.
+    public class SubgroupStoreValidator : Object
+    {
+
+        public const int MAXIMUM_LENGTH = 100;
+
+        private string name;
+        private string[] existing_names;
+
+        public SubgroupStoreValidator (string name, string[] existing_names)
+        {
+            this.name = name;
+            this.existing_names = existing_names;
+        }
+
+        public HashTable<string, string> rules()
+        {
+            var rules = new HashTable<string, string> (str_hash, str_equal);
+            rules.set("name", "required|max:%d|unique".printf(MAXIMUM_LENGTH));
+            return rules;
+        }
+
+        public HashTable<string, string> messages()
+        {
+            var messages = new HashTable<string, string> (str_hash, str_equal);
+            messages.set("name.required", _("The subgroup name cannot be empty."));
+            messages.set("name.max",
+                _("The subgroup name must be at most %d characters.").printf(MAXIMUM_LENGTH));
+            messages.set("name.unique", _("A subgroup with this name already exists."));
+            return messages;
+        }
+
+        // Returns the first validation error message, or null when the data is valid.
+        public string? validate()
+        {
+            var value = name.strip();
+            var messages = this.messages();
+
+            if (value == "") {
+                return messages.get("name.required");
+            }
+            if (value.char_count() > MAXIMUM_LENGTH) {
+                return messages.get("name.max");
+            }
+            if (is_duplicate(value)) {
+                return messages.get("name.unique");
+            }
+            return null;
+        }
+
+        private bool is_duplicate(string value)
+        {
+            var folded = value.casefold();
+            foreach (var existing in existing_names) {
+                if (existing.strip().casefold() == folded) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+}

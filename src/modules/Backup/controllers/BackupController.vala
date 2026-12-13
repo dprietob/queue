@@ -10,6 +10,7 @@ namespace Queue.Backup {
     {
 
         private Groups.ListGroupsAction list_groups_action;
+        private Subgroups.ListSubgroupsAction list_subgroups_action;
         private Tasks.ListTasksByGroupAction list_tasks_action;
         private WipeDataAction wipe_data_action;
         private ImportGroupAction import_group_action;
@@ -18,6 +19,7 @@ namespace Queue.Backup {
         public BackupController (Database database)
         {
             list_groups_action = new Groups.ListGroupsAction(database);
+            list_subgroups_action = new Subgroups.ListSubgroupsAction(database);
             list_tasks_action = new Tasks.ListTasksByGroupAction(database);
             wipe_data_action = new WipeDataAction(database);
             import_group_action = new ImportGroupAction(database);
@@ -91,19 +93,51 @@ namespace Queue.Backup {
             var backup_group = new BackupGroup();
             backup_group.name = group.name;
             backup_group.color = group.color;
+            backup_group.completed_to_end = group.completed_to_end;
+            backup_group.sort_mode = group.sort_mode;
 
-            BackupTask[] tasks = {};
-            foreach (var task in list_tasks_action.execute(group.id)) {
-                var backup_task = new BackupTask();
-                backup_task.title = task.title;
-                backup_task.description = task.description;
-                backup_task.done = task.done;
-                backup_task.important = task.important;
-                backup_task.completed_at = task.completed_at;
-                tasks += backup_task;
+            // Tasks are listed in display order, so the order is preserved when
+            // the backup is imported again.
+            var tasks = list_tasks_action.execute(group.id);
+            BackupTask[] group_tasks = {};
+            foreach (var task in tasks) {
+                if (task.subgroup_id == Queue.Tasks.Task.NO_SUBGROUP) {
+                    group_tasks += build_backup_task(task);
+                }
             }
-            backup_group.tasks = tasks;
+            backup_group.tasks = group_tasks;
+
+            BackupSubgroup[] subgroups = {};
+            foreach (var subgroup in list_subgroups_action.execute(group.id)) {
+                var backup_subgroup = new BackupSubgroup();
+                backup_subgroup.name = subgroup.name;
+                backup_subgroup.color = subgroup.color;
+
+                BackupTask[] subgroup_tasks = {};
+                foreach (var task in tasks) {
+                    if (task.subgroup_id == subgroup.id) {
+                        subgroup_tasks += build_backup_task(task);
+                    }
+                }
+                backup_subgroup.tasks = subgroup_tasks;
+                subgroups += backup_subgroup;
+            }
+            backup_group.subgroups = subgroups;
             return backup_group;
+        }
+
+        private BackupTask build_backup_task(Queue.Tasks.Task task)
+        {
+            var backup_task = new BackupTask();
+            backup_task.title = task.title;
+            backup_task.description = task.description;
+            backup_task.done = task.done;
+            backup_task.important = task.important;
+            backup_task.completed_at = task.completed_at;
+            backup_task.color = task.color;
+            backup_task.priority = task.priority;
+            backup_task.created_at = task.created_at;
+            return backup_task;
         }
 
         private void write_file(File file, string contents) throws Error

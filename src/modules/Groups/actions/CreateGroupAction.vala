@@ -10,9 +10,9 @@ namespace Queue.Groups {
             this.database = database;
         }
 
-        public Group execute(string name, string color)
+        public Group execute(string name, string color, bool completed_to_end = false)
         {
-            return Group.create(database, name, color);
+            return Group.create(database, name, color, completed_to_end);
         }
     }
 }

@@ -10,6 +10,7 @@ namespace Queue.Groups {
         private UpdateGroupAction update_group_action;
         private DeleteGroupAction delete_group_action;
         private ReorderGroupsAction reorder_groups_action;
+        private SetGroupSortModeAction set_group_sort_mode_action;
 
         public GLib.ListStore groups { get; private set; }
 
@@ -20,6 +21,7 @@ namespace Queue.Groups {
             update_group_action = new UpdateGroupAction(database);
             delete_group_action = new DeleteGroupAction(database);
             reorder_groups_action = new ReorderGroupsAction(database);
+            set_group_sort_mode_action = new SetGroupSortModeAction(database);
 
             groups = new GLib.ListStore(typeof (Group));
             load();
@@ -33,28 +35,36 @@ namespace Queue.Groups {
             }
         }
 
-        public string? create(string name, string color, out Group ? created)
+        public string? create(string name, string color, bool completed_to_end,
+            out Group ? created)
         {
             created = null;
             var error = new GroupStoreValidator(name, names_except(null)).validate();
             if (error != null) {
                 return error;
             }
-            created = create_group_action.execute(name.strip(), color);
+            created = create_group_action.execute(name.strip(), color, completed_to_end);
             groups.append(created);
             return null;
         }
 
-        public string? update(Group group, string name, string color)
+        public string? update(Group group, string name, string color, bool completed_to_end)
         {
             var error = new GroupStoreValidator(name, names_except(group)).validate();
             if (error != null) {
                 return error;
             }
-            update_group_action.execute(group.id, name.strip(), color);
+            update_group_action.execute(group.id, name.strip(), color, completed_to_end);
             group.name = name.strip();
             group.color = color;
+            group.completed_to_end = completed_to_end;
             return null;
+        }
+
+        public void set_sort_mode(Group group, int sort_mode)
+        {
+            set_group_sort_mode_action.execute(group.id, sort_mode);
+            group.sort_mode = sort_mode;
         }
 
         // Names of all groups except the given one, used to detect duplicates.

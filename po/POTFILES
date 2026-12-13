@@ -2,8 +2,11 @@ src/Window.vala
 src/modules/Groups/validators/GroupStoreValidator.vala
 src/modules/Groups/ui/group-sidebar.ui
 src/modules/Groups/ui/group-row.ui
+src/modules/Subgroups/validators/SubgroupStoreValidator.vala
 src/modules/Tasks/validators/TaskStoreValidator.vala
 src/modules/Tasks/ui/TaskListPanel.vala
+src/modules/Tasks/ui/TaskRow.vala
+src/modules/Tasks/ui/SubgroupSection.vala
 src/modules/Tasks/ui/task-list-panel.ui
 src/modules/Backup/services/BackupSerializer.vala
 src/modules/Tasks/ui/task-row.ui

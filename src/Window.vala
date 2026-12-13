@@ -1,4 +1,5 @@
 using Queue.Groups;
+using Queue.Subgroups;
 using Queue.Tasks;
 using Queue.Backup;
 
@@ -9,8 +10,10 @@ namespace Queue {
     [GtkTemplate(ui = "/io/github/dprietob/queue/ui/window.ui")]
     public class Window : Adw.ApplicationWindow
     {
-        private delegate void GroupEnteredCallback(string name, string color);
-        private delegate void TaskEnteredCallback(string title, string description, bool important);
+        private delegate void GroupEnteredCallback(string name, string color, bool completed_to_end);
+        private delegate void SubgroupEnteredCallback(string name, string color);
+        private delegate void TaskEnteredCallback(string title, string description, bool important,
+            string color, int priority, int subgroup_id);
         private delegate void ConfirmedCallback();
 
         [GtkChild]
@@ -21,6 +24,7 @@ namespace Queue {
         private Settings settings;
         private Database database;
         private GroupSidebarController group_controller;
+        private SubgroupController subgroup_controller;
         private TaskListController task_controller;
         private BackupController backup_controller;
         private GroupSidebar sidebar;
@@ -37,11 +41,12 @@ namespace Queue {
 
             this.database = database;
             group_controller = new GroupSidebarController(database);
+            subgroup_controller = new SubgroupController(database);
             task_controller = new TaskListController(database);
             backup_controller = new BackupController(database);
 
             sidebar = new GroupSidebar(group_controller);
-            panel = new TaskListPanel(task_controller);
+            panel = new TaskListPanel(task_controller, subgroup_controller);
             split_view.sidebar = sidebar;
             split_view.content = panel;
 
@@ -68,6 +73,10 @@ namespace Queue {
             var new_group_action = new SimpleAction("new-group", null);
             new_group_action.activate.connect(() => on_new_group_shortcut());
             add_action(new_group_action);
+
+            var new_subgroup_action = new SimpleAction("new-subgroup", null);
+            new_subgroup_action.activate.connect(() => on_new_subgroup_shortcut());
+            add_action(new_subgroup_action);
 
             var search_action = new SimpleAction("search", null);
             search_action.activate.connect(() => on_search_shortcut());
@@ -98,6 +107,7 @@ namespace Queue {
             application.set_accels_for_action("win.import-backup", { "<Control><Shift>i" });
             application.set_accels_for_action("win.new-task", { "<Control>n" });
             application.set_accels_for_action("win.new-group", { "<Control><Shift>n" });
+            application.set_accels_for_action("win.new-subgroup", { "<Control><Shift>g" });
             application.set_accels_for_action("win.search", { "<Control>f" });
             application.set_accels_for_action("win.next-group", { "<Control>Page_Down" });
             application.set_accels_for_action("win.previous-group", { "<Control>Page_Up" });
@@ -188,6 +198,13 @@ namespace Queue {
             }
         }
 
+        private void on_new_subgroup_shortcut()
+        {
+            if (can_use_group_shortcut()) {
+                on_create_subgroup();
+            }
+        }
+
         private void on_search_shortcut()
         {
             if (can_use_group_shortcut()) {
@@ -237,9 +254,14 @@ namespace Queue {
             sidebar.edit_requested.connect(on_edit_group);
             sidebar.delete_requested.connect(on_delete_group);
 
-            panel.create_requested.connect(on_create_task);
+            panel.create_requested.connect(() => on_create_task(Subgroup.NO_SUBGROUP));
+            panel.create_subgroup_task_requested.connect(on_create_task);
             panel.edit_requested.connect(on_edit_task);
             panel.delete_requested.connect(on_delete_task);
+            panel.create_subgroup_requested.connect(on_create_subgroup);
+            panel.edit_subgroup_requested.connect(on_edit_subgroup);
+            panel.delete_subgroup_requested.connect(on_delete_subgroup);
+            panel.sort_mode_changed.connect(on_sort_mode_changed);
         }
 
         private void on_group_selected(Group group)
@@ -250,9 +272,9 @@ namespace Queue {
 
         private void on_create_group()
         {
-            prompt_group(_("New Group"), "", "", (name, color) => {
+            prompt_group(_("New Group"), "", "", false, (name, color, completed_to_end) => {
                 Group ? created;
-                report(group_controller.create(name, color, out created));
+                report(group_controller.create(name, color, completed_to_end, out created));
                 if (created != null) {
                     sidebar.select_group(created);
                 }
@@ -261,8 +283,10 @@ namespace Queue {
 
         private void on_edit_group(Group group)
         {
-            prompt_group(_("Edit Group"), group.name, group.color, (name, color) => {
-                report(group_controller.update(group, name, color));
+            prompt_group(_("Edit Group"), group.name, group.color, group.completed_to_end,
+                (name, color, completed_to_end) => {
+                report(group_controller.update(group, name, color, completed_to_end));
+                panel.apply_group_settings();
             });
         }
 
@@ -279,18 +303,24 @@ namespace Queue {
             });
         }
 
-        private void on_create_task()
+        private void on_create_task(int subgroup_id = Subgroup.NO_SUBGROUP)
         {
-            prompt_task(_("New Task"), "", "", false, (title, description, important) => {
-                report(task_controller.create(title, description, important));
+            prompt_task(_("New Task"), "", "", false, "",
+                Queue.Tasks.Task.PRIORITY_NORMAL, subgroup_id,
+                (title, description, important, color, priority, selected_subgroup) => {
+                report(task_controller.create(title, description, important, color, priority,
+                selected_subgroup));
             });
         }
 
         private void on_edit_task(Queue.Tasks.Task task)
         {
             prompt_task(_("Edit Task"), task.title, task.description, task.important,
-                (title, description, important) => {
-                report(task_controller.update(task, title, description, important));
+                task.color, task.priority, task.subgroup_id,
+                (title, description, important, color, priority, selected_subgroup) => {
+                report(task_controller.update(task, title, description, important, color, priority,
+                selected_subgroup));
+                panel.apply_group_settings();
             });
         }
 
@@ -302,6 +332,123 @@ namespace Queue {
             });
         }
 
+        private void on_create_subgroup()
+        {
+            if (panel.selected_group() == null) {
+                toast_overlay.add_toast(new Adw.Toast(_("Select a group first.")));
+                return;
+            }
+
+            prompt_subgroup(_("New Subgroup"), "", "", (name, color) => {
+                Subgroup? created;
+                var error = subgroup_controller.create(name, color, out created);
+                if (error != null) {
+                    report(error);
+                    return;
+                }
+                panel.reload();
+            });
+        }
+
+        private void on_edit_subgroup(Subgroup subgroup)
+        {
+            prompt_subgroup(_("Edit Subgroup"), subgroup.name, subgroup.color, (name, color) => {
+                var error = subgroup_controller.update(subgroup, name, color);
+                if (error != null) {
+                    report(error);
+                    return;
+                }
+                panel.reload();
+            });
+        }
+
+        private void on_delete_subgroup(Subgroup subgroup)
+        {
+            var task_count = task_controller.count_tasks_in_subgroup(subgroup.id);
+            var other_count = subgroup_controller.count() - 1;
+
+            if (task_count == 0) {
+                var body = _("\"%s\" will be permanently deleted.").printf(subgroup.name);
+                confirm_deletion(_("Delete Subgroup?"), body, () => {
+                    subgroup_controller.remove(subgroup, Subgroup.NO_SUBGROUP);
+                    panel.reload();
+                });
+                return;
+            }
+
+            if (other_count == 0) {
+                var body = _(
+                    "\"%s\" will be permanently deleted. Its tasks will return to the group.")
+                    .printf(subgroup.name);
+                confirm_deletion(_("Delete Subgroup?"), body, () => {
+                    subgroup_controller.remove(subgroup, Subgroup.NO_SUBGROUP);
+                    panel.reload();
+                });
+                return;
+            }
+
+            prompt_subgroup_destination(subgroup, task_count);
+        }
+
+        // Asks where the tasks of a deleted subgroup should be moved.
+        private void prompt_subgroup_destination(Subgroup subgroup, int task_count)
+        {
+            var dialog = new Adw.AlertDialog(
+                _("Delete Subgroup?"),
+                _("\"%s\" will be permanently deleted. Choose where to move its %d tasks.")
+                .printf(subgroup.name, task_count));
+
+            dialog.add_response("cancel", _("Cancel"));
+            dialog.add_response("delete", _("Move and Delete"));
+            dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+            dialog.default_response = "cancel";
+            dialog.close_response = "cancel";
+
+            int[] destination_ids = {};
+            var names = new Gtk.StringList(null);
+            for (uint index = 0; index < subgroup_controller.subgroups.get_n_items(); index++) {
+                var candidate = (Subgroup) subgroup_controller.subgroups.get_item(index);
+                if (candidate.id == subgroup.id) {
+                    continue;
+                }
+                destination_ids += candidate.id;
+                names.append(candidate.name);
+            }
+
+            var dropdown = new Gtk.DropDown(names, null);
+            dropdown.selected = 0;
+
+            var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            row.append(new Gtk.Label(_("Move tasks to")) {
+                hexpand = true, xalign = 0
+            });
+            row.append(dropdown);
+            dialog.extra_child = row;
+
+            dialog.response.connect((response) => {
+                if (response != "delete") {
+                    return;
+                }
+                var selected = dropdown.selected;
+                if (selected >= destination_ids.length) {
+                    return;
+                }
+                subgroup_controller.remove(subgroup, destination_ids[selected]);
+                panel.reload();
+                toast_overlay.add_toast(new Adw.Toast(_("Subgroup deleted.")));
+            });
+            dialog.present(this);
+        }
+
+        private void on_sort_mode_changed(int sort_mode)
+        {
+            var group = panel.selected_group();
+            if (group == null) {
+                return;
+            }
+            group_controller.set_sort_mode(group, sort_mode);
+        }
+
         // Shows a toast when a controller reports a validation error.
         private void report(string? error)
         {
@@ -310,11 +457,11 @@ namespace Queue {
             }
         }
 
-        // Dialog to create or edit a group: a name entry plus a color picker.
-        // The color defaults to transparent and an unchanged transparent value
-        // is stored as an empty string (no background).
+        // Dialog to create or edit a group: a name entry, a color picker and
+        // the completed-to-end switch. The color defaults to transparent and
+        // an unchanged transparent value is stored as an empty string.
         private void prompt_group(string heading, string name, string color,
-            owned GroupEnteredCallback callback)
+            bool completed_to_end, owned GroupEnteredCallback callback)
         {
             var dialog = new Adw.Dialog() {
                 title = heading,
@@ -332,6 +479,92 @@ namespace Queue {
                 text = name,
                 activates_default = true,
                 max_length = Groups.GroupStoreValidator.MAXIMUM_LENGTH,
+                hexpand = true
+            };
+
+            var color_button = new Gtk.ColorDialogButton(new Gtk.ColorDialog() {
+                with_alpha = true
+            });
+            var initial_color = Gdk.RGBA() {
+                red = 0, green = 0, blue = 0, alpha = 0
+            };
+            if (color != "") {
+                initial_color.parse(color);
+            }
+            color_button.set_rgba(initial_color);
+
+            var color_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            color_row.append(new Gtk.Label(_("Color")) {
+                hexpand = true, xalign = 0
+            });
+            color_row.append(color_button);
+
+            var completed_switch = new Gtk.Switch() {
+                active = completed_to_end,
+                valign = Gtk.Align.CENTER
+            };
+            var completed_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            completed_row.append(new Gtk.Label(_("Move completed tasks to the end")) {
+                hexpand = true, xalign = 0
+            });
+            completed_row.append(completed_switch);
+
+            var cancel_button = new Gtk.Button.with_label(_("Cancel"));
+            var save_button = new Gtk.Button.with_label(_("Save"));
+            save_button.add_css_class("suggested-action");
+
+            var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6) {
+                halign = Gtk.Align.END
+            };
+            buttons.append(cancel_button);
+            buttons.append(save_button);
+
+            var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 12) {
+                margin_top = 24,
+                margin_bottom = 24,
+                margin_start = 24,
+                margin_end = 24
+            };
+            content.append(title_label);
+            content.append(entry);
+            content.append(color_row);
+            content.append(completed_row);
+            content.append(buttons);
+            dialog.child = content;
+
+            dialog.default_widget = save_button;
+            dialog.focus_widget = entry;
+
+            cancel_button.clicked.connect(() => dialog.close());
+            save_button.clicked.connect(() => {
+                var chosen = color_button.get_rgba();
+                var color_value = chosen.alpha == 0 ? "" : chosen.to_string();
+                callback(entry.text, color_value, completed_switch.active);
+                dialog.close();
+            });
+            dialog.present(this);
+        }
+
+        // Dialog to create or edit a subgroup: a name entry plus a color picker.
+        private void prompt_subgroup(string heading, string name, string color,
+            owned SubgroupEnteredCallback callback)
+        {
+            var dialog = new Adw.Dialog() {
+                title = heading,
+                content_width = 360
+            };
+
+            var title_label = new Gtk.Label(heading) {
+                halign = Gtk.Align.START,
+                wrap = true
+            };
+            title_label.add_css_class("title-2");
+
+            var entry = new Gtk.Entry() {
+                placeholder_text = _("Subgroup name"),
+                text = name,
+                activates_default = true,
+                max_length = SubgroupStoreValidator.MAXIMUM_LENGTH,
                 hexpand = true
             };
 
@@ -387,11 +620,11 @@ namespace Queue {
             dialog.present(this);
         }
 
-        // Dialog to create or edit a task: a single-line title (no line breaks)
-        // plus an optional multi-line description, both length-capped, shown in
-        // a wide popup with natural-sized buttons aligned to the right.
+        // Dialog to create or edit a task: title, description, importance,
+        // optional color, priority and subgroup.
         private void prompt_task(string heading, string initial_title, string initial_description,
-            bool initial_important, owned TaskEnteredCallback callback)
+            bool initial_important, string initial_color, int initial_priority,
+            int initial_subgroup_id, owned TaskEnteredCallback callback)
         {
             var dialog = new Adw.Dialog() {
                 title = heading,
@@ -425,6 +658,63 @@ namespace Queue {
             });
             important_row.append(important_switch);
 
+            var color_button = new Gtk.ColorDialogButton(new Gtk.ColorDialog() {
+                with_alpha = true
+            });
+            var initial_rgba = Gdk.RGBA() {
+                red = 0, green = 0, blue = 0, alpha = 0
+            };
+            if (initial_color != "") {
+                initial_rgba.parse(initial_color);
+            }
+            color_button.set_rgba(initial_rgba);
+
+            var color_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            color_row.append(new Gtk.Label(_("Color")) {
+                hexpand = true, xalign = 0
+            });
+            color_row.append(color_button);
+
+            var priority_names = new Gtk.StringList(null);
+            priority_names.append(_("Very high"));
+            priority_names.append(_("High"));
+            priority_names.append(_("Normal"));
+            priority_names.append(_("Low"));
+            priority_names.append(_("Very low"));
+            var priority_dropdown = new Gtk.DropDown(priority_names, null);
+            priority_dropdown.selected = 4 - initial_priority;
+
+            var priority_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            priority_row.append(new Gtk.Label(_("Priority")) {
+                hexpand = true, xalign = 0
+            });
+            priority_row.append(priority_dropdown);
+
+            int[] subgroup_ids = {};
+            var subgroup_names = new Gtk.StringList(null);
+            for (uint index = 0; index < subgroup_controller.subgroups.get_n_items(); index++) {
+                var subgroup = (Subgroup) subgroup_controller.subgroups.get_item(index);
+                subgroup_names.append(subgroup.name);
+                subgroup_ids += subgroup.id;
+            }
+
+            Gtk.DropDown? subgroup_dropdown = null;
+            var subgroup_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            if (subgroup_ids.length > 0) {
+                subgroup_dropdown = new Gtk.DropDown(subgroup_names, null);
+                uint selected_index = 0;
+                for (var index = 0; index < subgroup_ids.length; index++) {
+                    if (subgroup_ids[index] == initial_subgroup_id) {
+                        selected_index = index;
+                    }
+                }
+                subgroup_dropdown.selected = selected_index;
+                subgroup_row.append(new Gtk.Label(_("Subgroup")) {
+                    hexpand = true, xalign = 0
+                });
+                subgroup_row.append(subgroup_dropdown);
+            }
+
             var cancel_button = new Gtk.Button.with_label(_("Cancel"));
             var save_button = new Gtk.Button.with_label(_("Save"));
             save_button.add_css_class("suggested-action");
@@ -445,6 +735,11 @@ namespace Queue {
             content.append(entry);
             content.append(description_editor);
             content.append(important_row);
+            content.append(color_row);
+            content.append(priority_row);
+            if (subgroup_dropdown != null) {
+                content.append(subgroup_row);
+            }
             content.append(buttons);
             dialog.child = content;
 
@@ -453,7 +748,20 @@ namespace Queue {
 
             cancel_button.clicked.connect(() => dialog.close());
             save_button.clicked.connect(() => {
-                callback(entry.text, description_editor.get_markdown(), important_switch.active);
+                var chosen = color_button.get_rgba();
+                var color_value = chosen.alpha == 0 ? "" : chosen.to_string();
+                var priority = 4 - (int) priority_dropdown.selected;
+
+                var subgroup_id = Subgroup.NO_SUBGROUP;
+                if (subgroup_dropdown != null) {
+                    var selected = subgroup_dropdown.selected;
+                    if (selected < subgroup_ids.length) {
+                        subgroup_id = subgroup_ids[selected];
+                    }
+                }
+
+                var description = description_editor.get_markdown();
+                callback(entry.text, description, important_switch.active, color_value, priority, subgroup_id);
                 dialog.close();
             });
             dialog.present(this);
