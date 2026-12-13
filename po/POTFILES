@@ -10,3 +10,4 @@ src/modules/Tasks/ui/task-row.ui
 src/modules/Tasks/ui/description-editor.ui
 data/io.github.dprietob.queue.desktop.in
 data/io.github.dprietob.queue.metainfo.xml.in
+data/ui/shortcuts-dialog.ui

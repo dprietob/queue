@@ -63,8 +63,8 @@ queue_sources = files(
 )
 
 queue_dependencies = [
-  dependency('gtk4', version: '>= 4.12'),
-  dependency('libadwaita-1', version: '>= 1.5'),
+  dependency('gtk4', version: '>= 4.21.1'),
+  dependency('libadwaita-1', version: '>= 1.9'),
   dependency('sqlite3'),
   dependency('json-glib-1.0'),
   meson.get_compiler('c').find_library('m'),

@@ -98,6 +98,33 @@ namespace Queue.Tasks {
             return controller.group_id;
         }
 
+        public bool has_group()
+        {
+            return group_selected;
+        }
+
+        // Opens the search bar and gives focus to its entry.
+        public void focus_search()
+        {
+            search_button.active = true;
+            search_entry.grab_focus();
+        }
+
+        public void show_all_tasks()
+        {
+            state_filter.selected = STATE_ALL;
+        }
+
+        public void show_pending_tasks()
+        {
+            state_filter.selected = STATE_PENDING;
+        }
+
+        public void show_completed_tasks()
+        {
+            state_filter.selected = STATE_COMPLETED;
+        }
+
         private void refresh()
         {
             update_view();

@@ -52,6 +52,37 @@ namespace Queue.Groups {
             }
         }
 
+        // Selects the group after the current one, or the first one when no
+        // group is selected.
+        public void select_next_group()
+        {
+            var selected = list_box.get_selected_row();
+            var next = selected == null
+                ? list_box.get_row_at_index(0)
+                : list_box.get_row_at_index(selected.get_index() + 1);
+            select_and_focus(next);
+        }
+
+        // Selects the group before the current one, or the last one when no
+        // group is selected.
+        public void select_previous_group()
+        {
+            var selected = list_box.get_selected_row();
+            var previous = selected == null
+                ? list_box.get_row_at_index((int) groups.get_n_items() - 1)
+                : list_box.get_row_at_index(selected.get_index() - 1);
+            select_and_focus(previous);
+        }
+
+        private void select_and_focus(Gtk.ListBoxRow? row)
+        {
+            if (row == null) {
+                return;
+            }
+            list_box.select_row(row);
+            row.grab_focus();
+        }
+
         // CSS class that identifies a group's row regardless of its color.
         public static string color_class_for(int group_id)
         {

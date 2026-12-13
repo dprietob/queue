@@ -21,6 +21,10 @@ namespace Queue {
         protected override void startup()
         {
             base.startup();
+            // Adw.Application installs app.shortcuts with Ctrl+? when the
+            // shortcuts dialog resource is present; F1 is a second accelerator
+            // for the same action.
+            set_accels_for_action("app.shortcuts", { "F1", "<Control>question" });
             // Make the bundled application icon resolvable by name, both when
             // installed and when running from the build tree.
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default())

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: queue\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 01:08+0200\n"
+"POT-Creation-Date: 2026-12-13 00:57+0100\n"
 "PO-Revision-Date: 2026-06-29 19:34+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,92 +16,98 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/Window.vala:84 src/modules/Groups/ui/group-sidebar.ui:62
+#: src/Window.vala:171
+#, fuzzy
+msgid "Select a group first."
+msgstr "इसके कार्य देखने के लिए कोई समूह चुनें।"
+
+#: src/Window.vala:251 src/modules/Groups/ui/group-sidebar.ui:66
+#: data/ui/shortcuts-dialog.ui:28
 msgid "New Group"
 msgstr "नया समूह"
 
-#: src/Window.vala:95
+#: src/Window.vala:262 data/ui/shortcuts-dialog.ui:34
 msgid "Edit Group"
 msgstr "समूह संपादित करें"
 
-#: src/Window.vala:102
+#: src/Window.vala:269
 #, c-format
 msgid "\"%s\" and all of its tasks will be permanently deleted."
 msgstr "\"%s\" और इसके सभी कार्य स्थायी रूप से हटा दिए जाएँगे।"
 
-#: src/Window.vala:104
+#: src/Window.vala:271
 msgid "Delete Group?"
 msgstr "समूह हटाएँ?"
 
-#: src/Window.vala:115 src/modules/Tasks/ui/task-list-panel.ui:36
-#: src/modules/Tasks/ui/task-list-panel.ui:80
+#: src/Window.vala:282 src/modules/Tasks/ui/task-list-panel.ui:36
+#: src/modules/Tasks/ui/task-list-panel.ui:80 data/ui/shortcuts-dialog.ui:63
 msgid "New Task"
 msgstr "नया कार्य"
 
-#: src/Window.vala:122
+#: src/Window.vala:289 data/ui/shortcuts-dialog.ui:69
 msgid "Edit Task"
 msgstr "कार्य संपादित करें"
 
-#: src/Window.vala:130
+#: src/Window.vala:297
 #, c-format
 msgid "\"%s\" will be permanently deleted."
 msgstr "\"%s\" स्थायी रूप से हटा दिया जाएगा।"
 
-#: src/Window.vala:131
+#: src/Window.vala:298
 msgid "Delete Task?"
 msgstr "कार्य हटाएँ?"
 
-#: src/Window.vala:162
+#: src/Window.vala:329
 msgid "Group name"
 msgstr "समूह का नाम"
 
-#: src/Window.vala:181
+#: src/Window.vala:348
 msgid "Color"
 msgstr "रंग"
 
-#: src/Window.vala:186 src/Window.vala:259 src/Window.vala:297
-#: src/Window.vala:362
+#: src/Window.vala:353 src/Window.vala:426 src/Window.vala:464
+#: src/Window.vala:537
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: src/Window.vala:187 src/Window.vala:260
+#: src/Window.vala:354 src/Window.vala:427
 msgid "Save"
 msgstr "सहेजें"
 
-#: src/Window.vala:239
+#: src/Window.vala:406
 msgid "Title"
 msgstr "शीर्षक"
 
-#: src/Window.vala:254 src/modules/Tasks/ui/task-row.ui:55
+#: src/Window.vala:421 src/modules/Tasks/ui/task-row.ui:55
 msgid "Important"
 msgstr "महत्वपूर्ण"
 
-#: src/Window.vala:298 src/modules/Groups/ui/group-row.ui:59
+#: src/Window.vala:465 src/modules/Groups/ui/group-row.ui:59
 #: src/modules/Tasks/ui/task-row.ui:101
 msgid "Delete"
 msgstr "हटाएँ"
 
-#: src/Window.vala:314
+#: src/Window.vala:485 data/ui/shortcuts-dialog.ui:110
 msgid "Export Backup"
 msgstr "बैकअप निर्यात करें"
 
-#: src/Window.vala:326
+#: src/Window.vala:497
 msgid "Exporting Backup…"
 msgstr "बैकअप निर्यात हो रहा है…"
 
-#: src/Window.vala:333
+#: src/Window.vala:504
 msgid "Backup exported."
 msgstr "बैकअप निर्यात किया गया।"
 
-#: src/Window.vala:341
+#: src/Window.vala:516 data/ui/shortcuts-dialog.ui:116
 msgid "Restore Backup"
 msgstr "बैकअप पुनर्स्थापित करें"
 
-#: src/Window.vala:358
+#: src/Window.vala:533
 msgid "Restore Backup?"
 msgstr "बैकअप पुनर्स्थापित करें?"
 
-#: src/Window.vala:360
+#: src/Window.vala:535
 msgid ""
 "All current groups and tasks will be permanently deleted and replaced with "
 "the contents of the backup file."
@@ -109,15 +115,15 @@ msgstr ""
 "सभी मौजूदा समूह और कार्य स्थायी रूप से हटा दिए जाएँगे और बैकअप फ़ाइल की सामग्री से बदल "
 "दिए जाएँगे।"
 
-#: src/Window.vala:363
+#: src/Window.vala:538
 msgid "Delete and Restore"
 msgstr "हटाएँ और पुनर्स्थापित करें"
 
-#: src/Window.vala:374
+#: src/Window.vala:549
 msgid "Restoring Backup…"
 msgstr "बैकअप पुनर्स्थापित हो रहा है…"
 
-#: src/Window.vala:385
+#: src/Window.vala:560
 msgid "Backup restored."
 msgstr "बैकअप पुनर्स्थापित किया गया।"
 
@@ -150,7 +156,7 @@ msgstr "हल्का"
 msgid "Dark"
 msgstr "गहरा"
 
-#: src/modules/Groups/ui/group-sidebar.ui:26
+#: src/modules/Groups/ui/group-sidebar.ui:26 data/ui/shortcuts-dialog.ui:107
 msgid "Backup"
 msgstr "बैकअप"
 
@@ -162,15 +168,19 @@ msgstr "बैकअप निर्यात करें…"
 msgid "Restore Backup…"
 msgstr "बैकअप पुनर्स्थापित करें…"
 
-#: src/modules/Groups/ui/group-sidebar.ui:39
+#: src/modules/Groups/ui/group-sidebar.ui:39 data/ui/shortcuts-dialog.ui:11
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/modules/Groups/ui/group-sidebar.ui:43
 msgid "About Queue"
 msgstr "Queue के बारे में"
 
-#: src/modules/Groups/ui/group-sidebar.ui:45
+#: src/modules/Groups/ui/group-sidebar.ui:49 data/ui/shortcuts-dialog.ui:25
 msgid "Groups"
 msgstr "समूह"
 
-#: src/modules/Groups/ui/group-sidebar.ui:54
+#: src/modules/Groups/ui/group-sidebar.ui:58
 msgid "Main Menu"
 msgstr "मुख्य मेनू"
 
@@ -201,31 +211,31 @@ msgid "The description must be at most %d characters."
 msgstr "विवरण अधिकतम %d वर्णों का हो सकता है।"
 
 #: src/modules/Tasks/ui/TaskListPanel.vala:83
-#: src/modules/Tasks/ui/task-list-panel.ui:6
+#: src/modules/Tasks/ui/task-list-panel.ui:6 data/ui/shortcuts-dialog.ui:60
 msgid "Tasks"
 msgstr "कार्य"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:158
+#: src/modules/Tasks/ui/TaskListPanel.vala:185
 #, c-format
 msgid "Total: %u"
 msgstr "कुल: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:159
+#: src/modules/Tasks/ui/TaskListPanel.vala:186
 #, c-format
 msgid "Pending: %u"
 msgstr "लंबित: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:160
+#: src/modules/Tasks/ui/TaskListPanel.vala:187
 #, c-format
 msgid "Completed: %u"
 msgstr "पूर्ण: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:161
+#: src/modules/Tasks/ui/TaskListPanel.vala:188
 #, c-format
 msgid "Important: %u"
 msgstr "महत्वपूर्ण: %u"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:14
+#: src/modules/Tasks/ui/task-list-panel.ui:14 data/ui/shortcuts-dialog.ui:81
 msgid "Search Tasks"
 msgstr "कार्य खोजें"
 
@@ -445,6 +455,48 @@ msgstr "पोलिश, रूसी, कोरियाई, नॉर्वे
 #: data/io.github.dprietob.queue.metainfo.xml.in:77
 msgid "Initial release."
 msgstr "प्रारंभिक रिलीज़।"
+
+#: data/ui/shortcuts-dialog.ui:8
+msgid "General"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:17
+msgid "Quit"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:40
+#, fuzzy
+msgid "Delete Group"
+msgstr "समूह हटाएँ?"
+
+#: data/ui/shortcuts-dialog.ui:46
+#, fuzzy
+msgid "Next Group"
+msgstr "नया समूह"
+
+#: data/ui/shortcuts-dialog.ui:52
+#, fuzzy
+msgid "Previous Group"
+msgstr "नया समूह"
+
+#: data/ui/shortcuts-dialog.ui:75
+#, fuzzy
+msgid "Delete Task"
+msgstr "कार्य हटाएँ?"
+
+#: data/ui/shortcuts-dialog.ui:87
+#, fuzzy
+msgid "Show All Tasks"
+msgstr "कार्य खोजें"
+
+#: data/ui/shortcuts-dialog.ui:93
+msgid "Show Pending Tasks"
+msgstr ""
+
+#: data/ui/shortcuts-dialog.ui:99
+#, fuzzy
+msgid "Show Completed Tasks"
+msgstr "पूर्ण"
 
 #~ msgid "Restart Queue to apply the new language."
 #~ msgstr "नई भाषा लागू करने के लिए Queue पुनः आरंभ करें।"
