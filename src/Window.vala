@@ -46,6 +46,7 @@ namespace Queue {
             split_view.content = panel;
 
             register_actions();
+            install_selection_shortcuts();
             connect_signals();
             panel.show_empty();
         }
@@ -103,6 +104,54 @@ namespace Queue {
             application.set_accels_for_action("win.filter-all", { "<Control>1" });
             application.set_accels_for_action("win.filter-pending", { "<Control>2" });
             application.set_accels_for_action("win.filter-completed", { "<Control>3" });
+        }
+
+        // Edits or deletes the focused group/task row through the row actions.
+        // A local controller (bubble phase) is used instead of application
+        // accelerators so text widgets consume Ctrl+E and Delete first.
+        private void install_selection_shortcuts()
+        {
+            var shortcuts = new Gtk.ShortcutController();
+            shortcuts.scope = Gtk.ShortcutScope.LOCAL;
+
+            shortcuts.add_shortcut(new Gtk.Shortcut.with_arguments(
+                    Gtk.ShortcutTrigger.parse_string("<Control>e"),
+                    new Gtk.CallbackAction(on_row_shortcut),
+                    "s", "row.edit"));
+
+            shortcuts.add_shortcut(new Gtk.Shortcut.with_arguments(
+                    Gtk.ShortcutTrigger.parse_string("Delete"),
+                    new Gtk.CallbackAction(on_row_shortcut),
+                    "s", "row.delete"));
+
+            // Disambiguate from Gtk.ShortcutManager.add_controller: this must
+            // attach the controller to the widget so it receives key events.
+            ((Gtk.Widget) this).add_controller(shortcuts);
+        }
+
+        // Activates the row action named by the shortcut on the focused row.
+        private bool on_row_shortcut(Gtk.Widget widget, GLib.Variant? arguments)
+        {
+            if (arguments == null) {
+                return false;
+            }
+            return activate_focused_row_action(arguments.get_string());
+        }
+
+        // Activates a row action on the focused group or task row. Returns false
+        // when the key does not belong to a row, so text widgets keep handling it.
+        private bool activate_focused_row_action(string action_name)
+        {
+            if (has_visible_dialog()) {
+                return false;
+            }
+
+            var focused_widget = get_focus();
+            if (focused_widget == null) {
+                return false;
+            }
+
+            return focused_widget.activate_action(action_name, null);
         }
 
         // Window accelerators keep firing while an Adw.Dialog is presented, so
