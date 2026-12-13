@@ -183,17 +183,31 @@ namespace Queue.Tasks {
             var source = new Gtk.DragSource() {
                 actions = Gdk.DragAction.MOVE
             };
+
             source.prepare.connect((x, y) => {
                 var value = Value(typeof (Task));
                 value.set_object(task);
                 return new Gdk.ContentProvider.for_value(value);
             });
+
             source.drag_begin.connect((drag) => {
                 source.set_icon(new Gtk.WidgetPaintable(row), 0, 0);
+                row.add_css_class("drag-source");
             });
+
+            source.drag_cancel.connect((drag, reason) => {
+                row.remove_css_class("drag-source");
+                return false;
+            });
+
+            source.drag_end.connect((drag, delete_data) => {
+                row.remove_css_class("drag-source");
+            });
+
             row.add_controller(source);
 
             var target = new Gtk.DropTarget(typeof (Task), Gdk.DragAction.MOVE);
+
             target.drop.connect((value, x, y) => {
                 var dragged = value.get_object() as Task;
                 if (dragged == null) {
@@ -202,7 +216,37 @@ namespace Queue.Tasks {
                 controller.move(dragged, task, y > row.get_height() / 2);
                 return true;
             });
+
+            target.enter.connect((_, y) => {
+                set_drop_css_classes(row, y);
+
+                return Gdk.DragAction.MOVE;
+            });
+
+            target.motion.connect((_, y) => {
+                set_drop_css_classes(row, y);
+
+                return Gdk.DragAction.MOVE;
+            });
+
+            target.leave.connect(() => {
+                row.remove_css_class("upper-drop");
+                row.remove_css_class("lower-drop");
+            });
+
             row.add_controller(target);
+
+        }
+
+        private static void set_drop_css_classes (TaskRow row, double y)
+        {
+            if (y < row.get_height() / 2) {
+                row.add_css_class("upper-drop");
+                row.remove_css_class("lower-drop");
+            } else {
+                row.add_css_class("lower-drop");
+                row.remove_css_class("upper-drop");
+            }
         }
     }
 }
