@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: queue 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 05:05+0100\n"
+"POT-Creation-Date: 2026-12-14 11:39+0100\n"
 "PO-Revision-Date: 2026-06-27 00:00+0000\n"
 "Last-Translator: Daniel Prieto\n"
 "Language-Team: Spanish\n"
@@ -38,8 +38,8 @@ msgstr "«%s» y todas sus tareas se eliminarán de forma permanente."
 msgid "Delete Group?"
 msgstr "¿Eliminar grupo?"
 
-#: src/Window.vala:318 src/modules/Tasks/ui/task-list-panel.ui:58
-#: src/modules/Tasks/ui/task-list-panel.ui:102 data/ui/shortcuts-dialog.ui:86
+#: src/Window.vala:318 src/modules/Tasks/ui/task-list-panel.ui:28
+#: src/modules/Tasks/ui/task-list-panel.ui:103 data/ui/shortcuts-dialog.ui:86
 msgid "New Task"
 msgstr "Nueva tarea"
 
@@ -56,7 +56,7 @@ msgstr "«%s» se eliminará de forma permanente."
 msgid "Delete Task?"
 msgstr "¿Eliminar tarea?"
 
-#: src/Window.vala:352 src/modules/Tasks/ui/task-list-panel.ui:51
+#: src/Window.vala:352 src/modules/Tasks/ui/task-list-panel.ui:21
 #: data/ui/shortcuts-dialog.ui:63
 msgid "New Subgroup"
 msgstr "Nuevo subgrupo"
@@ -80,8 +80,8 @@ msgid "\"%s\" will be permanently deleted. Choose where to move its %d tasks."
 msgstr ""
 "«%s» se eliminará de forma permanente. Elige dónde mover sus %d tareas."
 
-#: src/Window.vala:411 src/Window.vala:522 src/Window.vala:598
-#: src/Window.vala:735 src/Window.vala:791 src/Window.vala:871
+#: src/Window.vala:411 src/Window.vala:540 src/Window.vala:619
+#: src/Window.vala:759 src/Window.vala:822 src/Window.vala:902
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -97,93 +97,93 @@ msgstr "Mover tareas a"
 msgid "Subgroup deleted."
 msgstr "Subgrupo eliminado."
 
-#: src/Window.vala:488
+#: src/Window.vala:506
 msgid "Group name"
 msgstr "Nombre del grupo"
 
-#: src/Window.vala:507 src/Window.vala:593 src/Window.vala:683
+#: src/Window.vala:525 src/Window.vala:614 src/Window.vala:707
 msgid "Color"
 msgstr "Color"
 
-#: src/Window.vala:517
+#: src/Window.vala:535
 msgid "Move completed tasks to the end"
 msgstr "Mover tareas completadas al final"
 
-#: src/Window.vala:523 src/Window.vala:599 src/Window.vala:736
+#: src/Window.vala:541 src/Window.vala:620 src/Window.vala:760
 msgid "Save"
 msgstr "Guardar"
 
-#: src/Window.vala:574
+#: src/Window.vala:595
 msgid "Subgroup name"
 msgstr "Nombre del subgrupo"
 
-#: src/Window.vala:651
+#: src/Window.vala:675
 msgid "Title"
 msgstr "Título"
 
-#: src/Window.vala:666 src/modules/Tasks/ui/task-row.ui:62
+#: src/Window.vala:690 src/modules/Tasks/ui/task-row.ui:62
 msgid "Important"
 msgstr "Importante"
 
-#: src/Window.vala:689
+#: src/Window.vala:713
 msgid "Very high"
 msgstr "Muy alta"
 
-#: src/Window.vala:690
+#: src/Window.vala:714
 msgid "High"
 msgstr "Alta"
 
-#: src/Window.vala:691
+#: src/Window.vala:715
 msgid "Normal"
 msgstr "Normal"
 
-#: src/Window.vala:692
+#: src/Window.vala:716
 msgid "Low"
 msgstr "Baja"
 
-#: src/Window.vala:693
+#: src/Window.vala:717
 msgid "Very low"
 msgstr "Muy baja"
 
-#: src/Window.vala:698 src/modules/Tasks/ui/task-list-panel.ui:40
+#: src/Window.vala:722 src/modules/Tasks/ui/task-list-panel.ui:58
 msgid "Priority"
 msgstr "Prioridad"
 
-#: src/Window.vala:709 src/modules/Tasks/ui/SubgroupSection.vala:159
+#: src/Window.vala:733 src/modules/Tasks/ui/SubgroupSection.vala:159
 msgid "No subgroup"
 msgstr "Sin subgrupo"
 
-#: src/Window.vala:729
+#: src/Window.vala:753
 msgid "Subgroup"
 msgstr "Subgrupo"
 
-#: src/Window.vala:792 src/modules/Groups/ui/group-row.ui:59
+#: src/Window.vala:823 src/modules/Groups/ui/group-row.ui:59
 #: src/modules/Tasks/ui/SubgroupSection.vala:228
 #: src/modules/Tasks/ui/task-row.ui:108
 msgid "Delete"
 msgstr "Eliminar"
 
-#: src/Window.vala:812 data/ui/shortcuts-dialog.ui:133
+#: src/Window.vala:843 data/ui/shortcuts-dialog.ui:133
 msgid "Export Backup"
 msgstr "Exportar copia de seguridad"
 
-#: src/Window.vala:824
+#: src/Window.vala:855
 msgid "Exporting Backup…"
 msgstr "Exportando copia de seguridad…"
 
-#: src/Window.vala:831
+#: src/Window.vala:862
 msgid "Backup exported."
 msgstr "Copia de seguridad exportada."
 
-#: src/Window.vala:843 data/ui/shortcuts-dialog.ui:139
+#: src/Window.vala:874 data/ui/shortcuts-dialog.ui:139
 msgid "Restore Backup"
 msgstr "Restaurar copia de seguridad"
 
-#: src/Window.vala:867
+#: src/Window.vala:898
 msgid "Restore Backup?"
 msgstr "¿Restaurar copia de seguridad?"
 
-#: src/Window.vala:869
+#: src/Window.vala:900
 msgid ""
 "All current groups and tasks will be permanently deleted and replaced with "
 "the contents of the backup file."
@@ -191,15 +191,15 @@ msgstr ""
 "Todos los grupos y tareas actuales se eliminarán de forma permanente y se "
 "reemplazarán por el contenido del archivo de copia de seguridad."
 
-#: src/Window.vala:872
+#: src/Window.vala:903
 msgid "Delete and Restore"
 msgstr "Eliminar y restaurar"
 
-#: src/Window.vala:890
+#: src/Window.vala:921
 msgid "Restoring Backup…"
 msgstr "Restaurando copia de seguridad…"
 
-#: src/Window.vala:901
+#: src/Window.vala:932
 msgid "Backup restored."
 msgstr "Copia de seguridad restaurada."
 
@@ -326,33 +326,33 @@ msgstr "Completadas: %u"
 msgid "Important: %u"
 msgstr "Importantes: %u"
 
-#: src/modules/Tasks/ui/TaskRow.vala:154
-#: src/modules/Tasks/ui/task-list-panel.ui:27
+#: src/modules/Tasks/ui/TaskRow.vala:155
+#: src/modules/Tasks/ui/task-list-panel.ui:45
 msgid "Completed"
 msgstr "Completadas"
 
-#: src/modules/Tasks/ui/TaskRow.vala:156
+#: src/modules/Tasks/ui/TaskRow.vala:157
 #, c-format
 msgid "Completed on %s"
 msgstr "Completada el %s"
 
-#: src/modules/Tasks/ui/TaskRow.vala:179
+#: src/modules/Tasks/ui/TaskRow.vala:180
 msgid "Very high priority"
 msgstr "Prioridad muy alta"
 
-#: src/modules/Tasks/ui/TaskRow.vala:185
+#: src/modules/Tasks/ui/TaskRow.vala:186
 msgid "High priority"
 msgstr "Prioridad alta"
 
-#: src/modules/Tasks/ui/TaskRow.vala:191
+#: src/modules/Tasks/ui/TaskRow.vala:192
 msgid "Low priority"
 msgstr "Prioridad baja"
 
-#: src/modules/Tasks/ui/TaskRow.vala:197
+#: src/modules/Tasks/ui/TaskRow.vala:198
 msgid "Very low priority"
 msgstr "Prioridad muy baja"
 
-#: src/modules/Tasks/ui/TaskRow.vala:203 src/modules/Tasks/ui/task-row.ui:35
+#: src/modules/Tasks/ui/TaskRow.vala:204 src/modules/Tasks/ui/task-row.ui:35
 msgid "Normal priority"
 msgstr "Prioridad normal"
 
@@ -376,47 +376,47 @@ msgstr "Opciones del subgrupo"
 msgid "Search Tasks"
 msgstr "Buscar tareas"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:20
+#: src/modules/Tasks/ui/task-list-panel.ui:38
 msgid "Filter by status"
 msgstr "Filtrar por estado"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:25
+#: src/modules/Tasks/ui/task-list-panel.ui:43
 msgid "All"
 msgstr "Todas"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:26
+#: src/modules/Tasks/ui/task-list-panel.ui:44
 msgid "Pending"
 msgstr "Pendientes"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:35
+#: src/modules/Tasks/ui/task-list-panel.ui:53
 msgid "Sort tasks"
 msgstr "Ordenar tareas"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:41
+#: src/modules/Tasks/ui/task-list-panel.ui:59
 msgid "Creation date"
 msgstr "Fecha de creación"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:42
+#: src/modules/Tasks/ui/task-list-panel.ui:60
 msgid "Custom"
 msgstr "Personalizado"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:72
+#: src/modules/Tasks/ui/task-list-panel.ui:73
 msgid "Filter tasks by name…"
 msgstr "Filtrar tareas por nombre…"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:86
+#: src/modules/Tasks/ui/task-list-panel.ui:87
 msgid "No Group Selected"
 msgstr "Ningún grupo seleccionado"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:87
+#: src/modules/Tasks/ui/task-list-panel.ui:88
 msgid "Select a group to see its tasks."
 msgstr "Selecciona un grupo para ver sus tareas."
 
-#: src/modules/Tasks/ui/task-list-panel.ui:98
+#: src/modules/Tasks/ui/task-list-panel.ui:99
 msgid "No Tasks Yet"
 msgstr "Aún no hay tareas"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:99
+#: src/modules/Tasks/ui/task-list-panel.ui:100
 msgid "Add your first task to this group."
 msgstr "Añade tu primera tarea a este grupo."
 
@@ -508,70 +508,153 @@ msgstr "Daniel Prieto"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:16
 msgid "Queue is a fancy and fast task manager."
-msgstr "Queue es un gestor de tareas sencillo y rápido."
+msgstr "Queue es un gestor de tareas elegante y rápido."
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:19
 msgid ""
-"Organize your tasks into groups, mark them as done or important, reorder "
-"them with drag and drop, and keep your data safe with built-in backups."
+"Organize your tasks into groups and subgroups, prioritize them, mark them as "
+"completed or important, reorder them using drag-and-drop, and keep your data "
+"safe with built-in backups."
 msgstr ""
-"Organiza tus tareas en grupos, márcalas como completadas o importantes, "
-"reordénalas arrastrando y mantén tus datos a salvo con copias de seguridad "
-"integradas."
+"Organiza tus tareas en grupos y subgrupos, asígnales prioridades, márcalas "
+"como completadas o importantes, reordénalas arrastrando y soltando, y mantén "
+"tus datos a salvo con las copias de seguridad integradas."
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:23
 msgid "Features:"
 msgstr "Características:"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:25
-msgid "Organize tasks into custom, color-coded groups."
-msgstr "Organiza las tareas en grupos personalizados con colores"
+msgid "Organize tasks into custom, color-coded groups and subgroups."
+msgstr ""
+"Organiza las tareas en grupos y subgrupos personalizados y codificados por "
+"colores"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:26
+msgid "Assign priorities to each task."
+msgstr "Asigna prioridades a cada tarea"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:27
 msgid "Mark tasks as completed or important."
 msgstr "Marca las tareas como completadas o importantes"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:27
+#: data/io.github.dprietob.queue.metainfo.xml.in:28
 msgid ""
 "Write rich task descriptions with headings, text styles, colors and lists."
 msgstr ""
 "Escribe descripciones enriquecidas con encabezados, estilos de texto, "
 "colores y listas."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:28
+#: data/io.github.dprietob.queue.metainfo.xml.in:29
 msgid "See the date when each task was completed."
 msgstr "Consulta la fecha en que se completó cada tarea."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:29
-msgid "Reorder groups and tasks with drag and drop."
-msgstr "Reordena grupos y tareas arrastrando y soltando."
-
 #: data/io.github.dprietob.queue.metainfo.xml.in:30
+msgid ""
+"Reorder groups, subgroups, and tasks using drag and drop or predefined "
+"sorting options."
+msgstr ""
+"Reordena grupos, subgrupos y tareas arrastrando y soltando o con las "
+"opciones de ordenación predefinidas"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:31
 msgid "Export and restore all your data as JSON."
 msgstr "Exporta y restaura todos tus datos en JSON"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:31
+#: data/io.github.dprietob.queue.metainfo.xml.in:32
 msgid "Light and dark styles, available in several languages."
 msgstr "Estilos claro y oscuro, disponible en varios idiomas"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:43
-msgid "Tasks organized by group"
-msgstr "Tareas organizadas por grupo"
+#: data/io.github.dprietob.queue.metainfo.xml.in:44
+msgid "Tasks organized by group and subgroups"
+msgstr "Tareas organizadas por grupo y subgrupos"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:47
+#: data/io.github.dprietob.queue.metainfo.xml.in:48
+msgid "Tasks organized only by group"
+msgstr "Tareas organizadas solo por grupo"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:52
 msgid "Dark style"
 msgstr "Estilo oscuro"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:51
+#: data/io.github.dprietob.queue.metainfo.xml.in:56
 msgid "Create and edit tasks with details"
 msgstr "Crea y edita tareas con detalles"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:64
+#: data/io.github.dprietob.queue.metainfo.xml.in:69
+msgid "This release brings several improvements and some bug fixes:"
+msgstr "Esta versión incluye varias mejoras y algunas correcciones de errores:"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:71
+msgid "Give tasks an optional color, shown as a left border."
+msgstr ""
+"Asigna a las tareas un color opcional, que se muestra como un borde "
+"izquierdo."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:72
+msgid "Set five priority levels with icons and tooltips."
+msgstr "Define cinco niveles de prioridad con iconos e información emergente."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:73
+msgid "Sort tasks by priority, creation date or manual order."
+msgstr "Ordena las tareas por prioridad, fecha de creación u orden manual."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:74
+msgid "Move completed tasks to the end of each subgroup."
+msgstr "Mueve las tareas completadas al final de cada subgrupo."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:75
+msgid "Organize tasks into unlimited subgroups shown as sections."
+msgstr ""
+"Organiza las tareas en subgrupos ilimitados que se muestran como secciones."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:76
+msgid "Drag to reorder subgroups and move tasks between them."
+msgstr "Arrastra los subgrupos para reordenarlos y mueve tareas entre ellos."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:77
+msgid "Choose where tasks go when deleting a subgroup."
+msgstr "Elige a dónde van las tareas al eliminar un subgrupo."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:78
+msgid "Search and status filters now work inside every section."
+msgstr ""
+"La búsqueda y los filtros de estado ahora funcionan dentro de cada sección."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:79
+msgid "Keyboard shortcuts have been added."
+msgstr "Se han añadido atajos de teclado."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:80
+msgid "The reordering indicator has been improved."
+msgstr "Se ha mejorado el indicador de reordenación."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:81
+msgid ""
+"Backups include subgroups, colors, priorities and creation dates, and older "
+"backups remain compatible."
+msgstr ""
+"Las copias de seguridad incluyen subgrupos, colores, prioridades y fechas de "
+"creación, y las antiguas siguen siendo compatibles."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:82
+msgid "Fixed AppStream metadata validation."
+msgstr "Corregida la validación de los metadatos de AppStream."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:83
+msgid ""
+"Fixed an issue that caused the group replacement warning to appear when "
+"importing a backup into an empty group list."
+msgstr ""
+"Corregido un problema que hacía aparecer la advertencia de reemplazo de "
+"grupo al importar una copia de seguridad en una lista de grupos vacía."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:89
 msgid "This release brings rich text descriptions and several refinements:"
 msgstr ""
 "Esta versión incorpora descripciones con texto enriquecido y varias mejoras:"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:66
+#: data/io.github.dprietob.queue.metainfo.xml.in:91
 msgid ""
 "Format task descriptions with headings, bold, italic, underline, "
 "strikethrough, text color and lists."
@@ -579,23 +662,23 @@ msgstr ""
 "Da formato a las descripciones con encabezados, negrita, cursiva, subrayado, "
 "tachado, color de texto y listas."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:67
+#: data/io.github.dprietob.queue.metainfo.xml.in:92
 msgid "See the completion date of finished tasks."
 msgstr "Consulta la fecha de finalización de las tareas completadas."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:68
+#: data/io.github.dprietob.queue.metainfo.xml.in:93
 msgid "Edit and delete tasks and groups from a per-item menu."
 msgstr "Edita y elimina tareas y grupos desde un menú en cada elemento."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:69
+#: data/io.github.dprietob.queue.metainfo.xml.in:94
 msgid "The task list now uses the full width of the window."
 msgstr "La lista de tareas ahora ocupa todo el ancho de la ventana."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:70
+#: data/io.github.dprietob.queue.metainfo.xml.in:95
 msgid "Task descriptions can now hold much longer text."
 msgstr "Las descripciones de tareas ahora admiten textos mucho más largos."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:71
+#: data/io.github.dprietob.queue.metainfo.xml.in:96
 msgid ""
 "Added Polish, Russian, Korean, Norwegian, Swedish, Hindi and Greek "
 "translations."
@@ -603,7 +686,7 @@ msgstr ""
 "Se han añadido las traducciones al polaco, ruso, coreano, noruego, sueco, "
 "hindi y griego."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:77
+#: data/io.github.dprietob.queue.metainfo.xml.in:102
 msgid "Initial release."
 msgstr "Versión inicial."
 
