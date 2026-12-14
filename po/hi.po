@@ -362,7 +362,7 @@ msgid "Daniel Prieto"
 msgstr "Daniel Prieto"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:16
-msgid "Queue is a simple, fast task manager."
+msgid "Queue is a fancy and fast task manager."
 msgstr "Queue एक सरल, तेज़ कार्य प्रबंधक है।"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:19
