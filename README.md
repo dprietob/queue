@@ -6,23 +6,23 @@
 
 # Queue
 
-A simple, fast task manager for the GNOME desktop.
+A fancy and fast task manager for the GNOME desktop.
 
 ![Queue](screenshots/main.png?raw=true)
 
-Queue helps you keep track of what you need to do. Organize your tasks into
-colorful groups, mark the ones that matter, and see everything at a glance.
+Queue helps you organize your tasks into groups and subgroups, prioritize them, mark them as completed or important, rearrange them with drag and drop, and see everything at a glance.
 
 It is a small, focused native app — no accounts, no sync services, no clutter.
 Your tasks live in a local database on your own device.
 
 Queue lets you:
 
-- Group tasks into custom, color-coded lists
-- Mark tasks as completed or important, and reorder them by dragging
+- Organize tasks into custom, color-coded groups and subgroups
+- Assign priorities to each task
+- Mark tasks as completed or important
 - Write rich task descriptions with headings, text styles, colors and lists
 - See the date when each task was completed
-- Filter by status and search within a group
+- Reorder groups, subgroups, and tasks using drag and drop or predefined sorting options
 
 It is also built to keep your data yours:
 

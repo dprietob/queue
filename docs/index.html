@@ -6,23 +6,23 @@
   <meta name="color-scheme" content="light dark">
 
   <title>Queue — A simple, fast task manager for GNOME</title>
-  <meta name="description" content="Queue is a free, local-first task manager for the GNOME desktop. Organize tasks into colorful groups, write rich descriptions, and keep your data on your device.">
+  <meta name="description" content="Queue is a free, local-first task manager for the GNOME desktop. Organize tasks into colorful groups and subgroups, write rich descriptions, and keep your data on your device.">
   <link rel="canonical" href="https://dprietob.github.io/queue/">
 
   <meta name="theme-color" content="#faf9f7">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Queue">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Queue — A simple, fast task manager for GNOME">
-  <meta property="og:description" content="Organize tasks into colorful groups, write rich descriptions, and keep everything on your device. Free, open source, and local-first.">
+  <meta property="og:title" content="Queue — A fancy and fast task manager for GNOME">
+  <meta property="og:description" content="Organize tasks into colorful groups and subgroups, write rich descriptions, and keep everything on your device. Free, open source, and local-first.">
   <meta property="og:url" content="https://dprietob.github.io/queue/">
   <meta property="og:image" content="https://dprietob.github.io/queue/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Queue logo and a screenshot of the task manager">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Queue — A simple, fast task manager for GNOME">
-  <meta name="twitter:description" content="Organize tasks into colorful groups, write rich descriptions, and keep everything on your device.">
+  <meta name="twitter:title" content="Queue — A fancy and fast task manager for GNOME">
+  <meta name="twitter:description" content="Organize tasks into colorful groups and subgroups, write rich descriptions, and keep everything on your device.">
   <meta name="twitter:image" content="https://dprietob.github.io/queue/assets/img/og-image.png">
 
   <link rel="icon" href="assets/img/queue-icon.svg" type="image/svg+xml">
@@ -65,7 +65,7 @@
     "name": "Queue",
     "applicationCategory": "ProductivityApplication",
     "operatingSystem": "Linux",
-    "description": "Queue is a free, local-first task manager for the GNOME desktop. Organize tasks into colorful groups, write rich descriptions, and keep your data on your device.",
+    "description": "Queue is a free, local-first task manager for the GNOME desktop. Organize tasks into colorful groups and subgroups, write rich descriptions, and keep your data on your device.",
     "url": "https://dprietob.github.io/queue/",
     "downloadUrl": "https://flathub.org/apps/io.github.dprietob.queue",
     "softwareVersion": "1.1.0",
@@ -158,8 +158,8 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path></svg>
             Made for GNOME
           </p>
-          <h1>A simple, fast task manager <span class="accent-text">for your desktop.</span></h1>
-          <p class="lede">Queue helps you keep track of what you need to do. Organize tasks into colorful groups, write rich notes, and keep everything on your device. No accounts, no sync, no clutter.</p>
+          <h1>A fancy and fast task manager <span class="accent-text">for your desktop.</span></h1>
+          <p class="lede">Queue helps you keep track of what you need to do. Organize tasks into colorful groups and subgroups, write rich notes, and keep everything on your device. No accounts, no sync, no clutter.</p>
           <div class="hero-actions">
             <a class="button button-primary button-large" href="https://flathub.org/apps/io.github.dprietob.queue" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
@@ -242,7 +242,7 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"></path></svg>
             </span>
             <h3>Important at a glance</h3>
-            <p>Mark what matters, check off what's done, and see the date each task was completed.</p>
+            <p>Mark what matters, set priorities, check off what's done, and see when each task was completed.</p>
           </article>
 
           <article class="feature-card" data-reveal>
@@ -346,7 +346,28 @@
         <ol class="timeline" data-reveal>
           <li class="release release-latest">
             <div class="release-header">
-              <span class="version-pill">v1.1.0</span>
+              <span class="version-pill">v1.2.0</span>
+              <time datetime="2026-06-29">December 14, 2026</time>
+            </div>
+            <h3>Subgroups, priorities and more improvements</h3>
+            <ul>
+              <li>Organize tasks into unlimited subgroups shown as sections.</li>
+              <li>Move completed tasks to the end of each subgroup.</li>
+              <li>Drag to reorder subgroups and move tasks between them.</li>
+              <li>Choose where tasks go when deleting a subgroup.</li>
+              <li>Search and status filters now work inside every section.</li>
+              <li>Added a priority system.</li>
+              <li>Added keyboard shortcuts.</li>
+              <li>The reordering indicator has been improved.</li>
+              <li>Backups include subgroups, colors, priorities and creation dates, and older backups remain compatible.</li>
+              <li>The validation for AppStream has been fixed.</li>
+              <li>The issue with the group replacement warning popup appearing when importing a backup file and the group list is empty has been fixed.</li>
+            </ul>
+          </li>
+
+          <li class="release">
+            <div class="release-header">
+              <span class="version-pill version-pill-muted">v1.1.0</span>
               <time datetime="2026-06-29">June 29, 2026</time>
             </div>
             <h3>Rich notes and a more polished workflow</h3>
