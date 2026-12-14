@@ -467,6 +467,24 @@ namespace Queue {
             }
         }
 
+        // Wraps a dialog form so it scrolls inside short windows while keeping
+        // the action buttons reachable: an AdwDialog can never grow past its
+        // parent window, so tall content would otherwise be clipped.
+        private Gtk.Widget build_dialog_layout(Gtk.Widget content, Gtk.Widget buttons)
+        {
+            var scroller = new Gtk.ScrolledWindow() {
+                hscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+                vscrollbar_policy = Gtk.PolicyType.AUTOMATIC,
+                propagate_natural_height = true,
+                child = content
+            };
+            var layout = new Adw.ToolbarView() {
+                content = scroller
+            };
+            layout.add_bottom_bar(buttons);
+            return layout;
+        }
+
         // Dialog to create or edit a group: a name entry, a color picker and
         // the completed-to-end switch. The color defaults to transparent and
         // an unchanged transparent value is stored as an empty string.
@@ -524,14 +542,18 @@ namespace Queue {
             save_button.add_css_class("suggested-action");
 
             var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6) {
-                halign = Gtk.Align.END
+                halign = Gtk.Align.END,
+                margin_top = 12,
+                margin_bottom = 24,
+                margin_start = 24,
+                margin_end = 24
             };
             buttons.append(cancel_button);
             buttons.append(save_button);
 
             var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 12) {
                 margin_top = 24,
-                margin_bottom = 24,
+                margin_bottom = 12,
                 margin_start = 24,
                 margin_end = 24
             };
@@ -539,8 +561,7 @@ namespace Queue {
             content.append(entry);
             content.append(color_row);
             content.append(completed_row);
-            content.append(buttons);
-            dialog.child = content;
+            dialog.child = build_dialog_layout(content, buttons);
 
             dialog.default_widget = save_button;
             dialog.focus_widget = entry;
@@ -600,22 +621,25 @@ namespace Queue {
             save_button.add_css_class("suggested-action");
 
             var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6) {
-                halign = Gtk.Align.END
+                halign = Gtk.Align.END,
+                margin_top = 12,
+                margin_bottom = 24,
+                margin_start = 24,
+                margin_end = 24
             };
             buttons.append(cancel_button);
             buttons.append(save_button);
 
             var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 12) {
                 margin_top = 24,
-                margin_bottom = 24,
+                margin_bottom = 12,
                 margin_start = 24,
                 margin_end = 24
             };
             content.append(title_label);
             content.append(entry);
             content.append(color_row);
-            content.append(buttons);
-            dialog.child = content;
+            dialog.child = build_dialog_layout(content, buttons);
 
             dialog.default_widget = save_button;
             dialog.focus_widget = entry;
@@ -737,14 +761,18 @@ namespace Queue {
             save_button.add_css_class("suggested-action");
 
             var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6) {
-                halign = Gtk.Align.END
+                halign = Gtk.Align.END,
+                margin_top = 12,
+                margin_bottom = 24,
+                margin_start = 24,
+                margin_end = 24
             };
             buttons.append(cancel_button);
             buttons.append(save_button);
 
             var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 12) {
                 margin_top = 24,
-                margin_bottom = 24,
+                margin_bottom = 12,
                 margin_start = 24,
                 margin_end = 24
             };
@@ -757,8 +785,11 @@ namespace Queue {
             if (subgroup_dropdown != null) {
                 content.append(subgroup_row);
             }
-            content.append(buttons);
-            dialog.child = content;
+
+            // The dialog cannot grow past its parent window, so keep the form
+            // scrollable and pin the buttons: on a short window the fields
+            // scroll while Save and Cancel stay reachable.
+            dialog.child = build_dialog_layout(content, buttons);
 
             dialog.default_widget = save_button;
             dialog.focus_widget = entry;
