@@ -14,19 +14,20 @@
 
   <description>
     <p translatable="yes">
-      Queue is a simple, fast task manager.
+      Queue is a fancy and fast task manager.
     </p>
     <p translatable="yes">
-      Organize your tasks into groups, mark them as done or important, reorder
-      them with drag and drop, and keep your data safe with built-in backups.
+      Organize your tasks into groups and subgroups, prioritize them, mark them as completed or important, 
+      reorder them using drag-and-drop, and keep your data safe with built-in backups.
     </p>
     <p translatable="yes">Features:</p>
     <ul>
-      <li translatable="yes">Organize tasks into custom, color-coded groups.</li>
+      <li translatable="yes">Organize tasks into custom, color-coded groups and subgroups.</li>
+      <li translatable="yes">Assign priorities to each task.</li>
       <li translatable="yes">Mark tasks as completed or important.</li>
       <li translatable="yes">Write rich task descriptions with headings, text styles, colors and lists.</li>
       <li translatable="yes">See the date when each task was completed.</li>
-      <li translatable="yes">Reorder groups and tasks with drag and drop.</li>
+      <li translatable="yes">Reorder groups, subgroups, and tasks using drag and drop or predefined sorting options.</li>
       <li translatable="yes">Export and restore all your data as JSON.</li>
       <li translatable="yes">Light and dark styles, available in several languages.</li>
     </ul>
@@ -40,8 +41,12 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption translatable="yes">Tasks organized by group</caption>
+      <caption translatable="yes">Tasks organized by group and subgroups</caption>
       <image>https://raw.githubusercontent.com/dprietob/queue/master/screenshots/main.png</image>
+    </screenshot>
+    <screenshot>
+      <caption translatable="yes">Tasks organized only by group</caption>
+      <image>https://raw.githubusercontent.com/dprietob/queue/master/screenshots/main_2.png</image>
     </screenshot>
     <screenshot>
       <caption translatable="yes">Dark style</caption>
@@ -59,6 +64,26 @@
   </branding>
 
   <releases>
+    <release version="1.2.0" date="2026-12-14" type="stable">
+      <description>
+        <p translatable="yes">This release brings several improvements and some bug fixes:</p>
+        <ul>
+          <li translatable="yes">Give tasks an optional color, shown as a left border.</li>
+          <li translatable="yes">Set five priority levels with icons and tooltips.</li>
+          <li translatable="yes">Sort tasks by priority, creation date or manual order.</li>
+          <li translatable="yes">Move completed tasks to the end of each subgroup.</li>
+          <li translatable="yes">Organize tasks into unlimited subgroups shown as sections.</li>
+          <li translatable="yes">Drag to reorder subgroups and move tasks between them.</li>
+          <li translatable="yes">Choose where tasks go when deleting a subgroup.</li>
+          <li translatable="yes">Search and status filters now work inside every section.</li>
+          <li translatable="yes">Keyboard shortcuts have been added.</li>
+          <li translatable="yes">The reordering indicator has been improved.</li>
+          <li translatable="yes">Backups include subgroups, colors, priorities and creation dates, and older backups remain compatible.</li>
+          <li translatable="yes">Fixed AppStream metadata validation.</li>
+          <li translatable="yes">Fixed an issue that caused the group replacement warning to appear when importing a backup into an empty group list.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-06-29" type="stable">
       <description>
         <p translatable="yes">This release brings rich text descriptions and several refinements:</p>

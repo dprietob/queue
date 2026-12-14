@@ -3,7 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <template class="QueueTasksTaskRow" parent="GtkListBoxRow">
     <property name="child">
-      <object class="GtkBox">
+      <object class="GtkBox" id="content_box">
         <property name="orientation">vertical</property>
         <child>
           <object class="GtkBox">
@@ -13,7 +13,7 @@
             <property name="margin-start">12</property>
             <property name="margin-end">6</property>
             <child>
-              <object class="GtkImage">
+              <object class="GtkImage" id="drag_handle">
                 <property name="icon-name">list-drag-handle-symbolic</property>
                 <property name="valign">center</property>
                 <property name="tooltip-text" translatable="yes">Drag to reorder</property>
@@ -26,6 +26,13 @@
               <object class="GtkCheckButton" id="check_button">
                 <property name="valign">center</property>
                 <property name="tooltip-text" translatable="yes">Toggle Completed</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkImage" id="priority_icon">
+                <property name="icon-name">go-next-symbolic</property>
+                <property name="valign">center</property>
+                <property name="tooltip-text" translatable="yes">Normal priority</property>
               </object>
             </child>
             <child>

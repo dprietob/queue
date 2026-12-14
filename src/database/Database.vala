@@ -34,6 +34,7 @@ namespace Queue {
                 new CreateGroupsTable(),
                 new CreateTasksTable(),
                 new AddCompletedAtToTasks(),
+                new AddTaskOptionsAndSubgroups(),
             };
 
             var applied_version = current_version();

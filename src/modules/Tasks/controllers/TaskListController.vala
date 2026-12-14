@@ -11,6 +11,7 @@ namespace Queue.Tasks {
         private ToggleTaskAction toggle_task_action;
         private DeleteTaskAction delete_task_action;
         private ReorderTasksAction reorder_tasks_action;
+        private MoveTaskToSubgroupAction move_task_to_subgroup_action;
 
         public GLib.ListStore tasks { get; private set; }
         public int group_id { get; private set; default = 0; }
@@ -23,6 +24,7 @@ namespace Queue.Tasks {
             toggle_task_action = new ToggleTaskAction(database);
             delete_task_action = new DeleteTaskAction(database);
             reorder_tasks_action = new ReorderTasksAction(database);
+            move_task_to_subgroup_action = new MoveTaskToSubgroupAction(database);
 
             tasks = new GLib.ListStore(typeof (Task));
         }
@@ -42,7 +44,8 @@ namespace Queue.Tasks {
             tasks.remove_all();
         }
 
-        public string? create(string title, string description, bool important)
+        public string? create(string title, string description, bool important, string color,
+            int priority, int subgroup_id)
         {
             if (group_id == 0) {
                 return null;
@@ -51,20 +54,33 @@ namespace Queue.Tasks {
             if (error != null) {
                 return error;
             }
-            tasks.append(create_task_action.execute(group_id, title.strip(), description.strip(), important));
+            tasks.append(create_task_action.execute(group_id, title.strip(), description.strip(),
+                important, color, priority, subgroup_id));
             return null;
         }
 
-        public string? update(Task task, string title, string description, bool important)
+        public string? update(Task task, string title, string description, bool important,
+            string color, int priority, int subgroup_id)
         {
             var error = new TaskStoreValidator(title, description).validate();
             if (error != null) {
                 return error;
             }
-            update_task_action.execute(task.id, title.strip(), description.strip(), important);
+
+            var subgroup_changed = task.subgroup_id != subgroup_id;
+            update_task_action.execute(task.id, title.strip(), description.strip(), important,
+                color, priority);
+
             task.title = title.strip();
             task.description = description.strip();
             task.important = important;
+            task.color = color;
+            task.priority = priority;
+
+            if (subgroup_changed) {
+                task.position = move_task_to_subgroup_action.execute(task, subgroup_id);
+                task.subgroup_id = subgroup_id;
+            }
             return null;
         }
 
@@ -85,35 +101,49 @@ namespace Queue.Tasks {
             }
         }
 
-        public void move(Task dragged, Task target, bool after)
+        public void move_to_subgroup(Task task, int subgroup_id)
         {
-            if (dragged == target) {
+            if (task.subgroup_id == subgroup_id) {
                 return;
             }
-
-            uint from;
-            if (!tasks.find(dragged, out from)) {
-                return;
-            }
-            tasks.remove(from);
-
-            uint target_index;
-            if (tasks.find(target, out target_index)) {
-                tasks.insert(after ? target_index + 1 : target_index, dragged);
-            } else {
-                tasks.append(dragged);
-            }
-
-            persist_order();
+            task.position = move_task_to_subgroup_action.execute(task, subgroup_id);
+            task.subgroup_id = subgroup_id;
         }
 
-        private void persist_order()
+        // Assigns consecutive positions following the given global order.
+        public void apply_order(int[] ordered_ids)
         {
-            int[] ordered_ids = {};
-            for (uint index = 0; index < tasks.get_n_items(); index++) {
-                ordered_ids += ((Task) tasks.get_item(index)).id;
-            }
             reorder_tasks_action.execute(ordered_ids);
+
+            for (var position = 0; position < ordered_ids.length; position++) {
+                var task = find_task(ordered_ids[position]);
+                if (task != null) {
+                    task.position = position;
+                }
+            }
+        }
+
+        public int count_tasks_in_subgroup(int subgroup_id)
+        {
+            var count = 0;
+            for (uint index = 0; index < tasks.get_n_items(); index++) {
+                var task = (Task) tasks.get_item(index);
+                if (task.subgroup_id == subgroup_id) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        public Task? find_task(int id)
+        {
+            for (uint index = 0; index < tasks.get_n_items(); index++) {
+                var task = (Task) tasks.get_item(index);
+                if (task.id == id) {
+                    return task;
+                }
+            }
+            return null;
         }
     }
 }

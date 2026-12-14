@@ -4,10 +4,16 @@ namespace Queue.Groups {
     public class Group : Object
     {
 
+        public const int SORT_CUSTOM = 0;
+        public const int SORT_PRIORITY = 1;
+        public const int SORT_CREATED = 2;
+
         public int id { get; set; }
         public string name { get; set; }
         // CSS color string used as the row background. Empty means transparent.
         public string color { get; set; default = ""; }
+        public bool completed_to_end { get; set; default = false; }
+        public int sort_mode { get; set; default = SORT_CUSTOM; }
 
         public static GLib.List<Group> all(Database database)
         {
@@ -15,45 +21,66 @@ namespace Queue.Groups {
 
             Sqlite.Statement statement;
             database.connection.prepare_v2(
-                "SELECT id, name, color FROM groups ORDER BY position, name COLLATE NOCASE;",
-                -1, out statement);
+                "SELECT id, name, color, completed_to_end, sort_mode FROM groups ORDER BY position, name COLLATE NOCASE;",
+                -1,
+                out statement);
 
             while (statement.step() == Sqlite.ROW) {
                 var group = new Group();
                 group.id = statement.column_int(0);
                 group.name = statement.column_text(1);
                 group.color = statement.column_text(2);
+                group.completed_to_end = statement.column_int(3) != 0;
+                group.sort_mode = statement.column_int(4);
                 groups.append(group);
             }
 
             return groups;
         }
 
-        public static Group create(Database database, string name, string color)
+        public static Group create(Database database, string name, string color,
+            bool completed_to_end = false, int sort_mode = SORT_CUSTOM)
         {
             Sqlite.Statement statement;
             database.connection.prepare_v2(
-                "INSERT INTO groups (name, color, position) VALUES (?, ?, "
+                "INSERT INTO groups (name, color, completed_to_end, sort_mode, position) VALUES (?, ?, ?, ?, "
                 + "(SELECT COALESCE(MAX(position), -1) + 1 FROM groups));", -1, out statement);
             statement.bind_text(1, name);
             statement.bind_text(2, color);
+            statement.bind_int(3, completed_to_end ? 1 : 0);
+            statement.bind_int(4, sort_mode);
             statement.step();
 
             var group = new Group();
             group.id = (int) database.connection.last_insert_rowid();
             group.name = name;
             group.color = color;
+            group.completed_to_end = completed_to_end;
+            group.sort_mode = sort_mode;
             return group;
         }
 
-        public static void update(Database database, int id, string name, string color)
+        public static void update(Database database, int id, string name, string color,
+            bool completed_to_end)
         {
             Sqlite.Statement statement;
             database.connection.prepare_v2(
-                "UPDATE groups SET name = ?, color = ? WHERE id = ?;", -1, out statement);
+                "UPDATE groups SET name = ?, color = ?, completed_to_end = ? WHERE id = ?;",
+                -1, out statement);
             statement.bind_text(1, name);
             statement.bind_text(2, color);
-            statement.bind_int(3, id);
+            statement.bind_int(3, completed_to_end ? 1 : 0);
+            statement.bind_int(4, id);
+            statement.step();
+        }
+
+        public static void update_sort_mode(Database database, int id, int sort_mode)
+        {
+            Sqlite.Statement statement;
+            database.connection.prepare_v2(
+                "UPDATE groups SET sort_mode = ? WHERE id = ?;", -1, out statement);
+            statement.bind_int(1, sort_mode);
+            statement.bind_int(2, id);
             statement.step();
         }
 
@@ -66,7 +93,8 @@ namespace Queue.Groups {
             statement.step();
         }
 
-        // Removes every group; their tasks are deleted by the ON DELETE CASCADE.
+        // Removes every group; their tasks and subgroups are deleted by the
+        // ON DELETE CASCADE constraints.
         public static void destroy_all(Database database)
         {
             database.connection.exec("DELETE FROM groups;");
@@ -88,6 +116,34 @@ namespace Queue.Groups {
             }
 
             database.connection.exec("COMMIT;");
+        }
+
+        public static string sort_mode_to_string(int sort_mode)
+        {
+            switch (sort_mode) {
+            case SORT_PRIORITY:
+                return "priority";
+
+            case SORT_CREATED:
+                return "created";
+
+            default:
+                return "custom";
+            }
+        }
+
+        public static int sort_mode_from_string(string value)
+        {
+            switch (value) {
+            case "priority":
+                return SORT_PRIORITY;
+
+            case "created":
+                return SORT_CREATED;
+
+            default:
+                return SORT_CUSTOM;
+            }
         }
     }
 }

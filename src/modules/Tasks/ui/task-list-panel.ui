@@ -14,7 +14,25 @@
                 <property name="tooltip-text" translatable="yes">Search Tasks</property>
                 <property name="sensitive">false</property>
               </object>
-            </child>            
+            </child>    
+            <child type="start">
+              <object class="GtkButton" id="subgroup_button">
+                <property name="icon-name">folder-new-symbolic</property>
+                <property name="tooltip-text" translatable="yes">New Subgroup</property>
+                <property name="sensitive">false</property>
+              </object>
+            </child>
+            <child type="start">
+              <object class="GtkButton" id="add_button">
+                <property name="icon-name">list-add-symbolic</property>
+                <property name="tooltip-text" translatable="yes">New Task</property>
+                <property name="sensitive">false</property>
+                <style>
+                  <class name="accent"/>
+                  <class name="raised"/>
+                </style>
+              </object>
+            </child>        
             <child type="end">
               <object class="GtkDropDown" id="state_filter">
                 <property name="tooltip-text" translatable="yes">Filter by status</property>
@@ -31,16 +49,21 @@
               </object>
             </child>
             <child type="end">
-              <object class="GtkButton" id="add_button">
-                <property name="icon-name">list-add-symbolic</property>
-                <property name="tooltip-text" translatable="yes">New Task</property>
+              <object class="GtkDropDown" id="sort_dropdown">
+                <property name="tooltip-text" translatable="yes">Sort tasks</property>
                 <property name="sensitive">false</property>
-                <style>
-                  <class name="accent"/>
-                  <class name="raised"/>
-                </style>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Priority</item>
+                      <item translatable="yes">Creation date</item>
+                      <item translatable="yes">Custom</item>
+                    </items>
+                  </object>
+                </property>
               </object>
             </child>
+            
           </object>
         </child>
         <child type="top">
@@ -95,16 +118,14 @@
                 <property name="child">
                   <object class="GtkScrolledWindow">
                     <property name="child">
-                      <object class="GtkListBox" id="list_box">
+                      <object class="GtkBox" id="sections_box">
+                        <property name="orientation">vertical</property>
                         <property name="valign">start</property>
-                        <property name="selection-mode">none</property>
+                        <property name="spacing">18</property>
                         <property name="margin-top">18</property>
                         <property name="margin-bottom">18</property>
                         <property name="margin-start">12</property>
                         <property name="margin-end">12</property>
-                        <style>
-                          <class name="boxed-list"/>
-                        </style>
                       </object>
                     </property>
                   </object>

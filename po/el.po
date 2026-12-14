@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: queue\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 00:57+0100\n"
+"POT-Creation-Date: 2026-12-14 11:39+0100\n"
 "PO-Revision-Date: 2026-06-29 19:34+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,98 +17,182 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Window.vala:171
+#: src/Window.vala:183 src/Window.vala:348
 #, fuzzy
 msgid "Select a group first."
 msgstr "Επιλέξτε μια ομάδα για να δείτε τις εργασίες της."
 
-#: src/Window.vala:251 src/modules/Groups/ui/group-sidebar.ui:66
+#: src/Window.vala:275 src/modules/Groups/ui/group-sidebar.ui:66
 #: data/ui/shortcuts-dialog.ui:28
 msgid "New Group"
 msgstr "Νέα ομάδα"
 
-#: src/Window.vala:262 data/ui/shortcuts-dialog.ui:34
+#: src/Window.vala:286 data/ui/shortcuts-dialog.ui:34
 msgid "Edit Group"
 msgstr "Επεξεργασία ομάδας"
 
-#: src/Window.vala:269
+#: src/Window.vala:295
 #, c-format
 msgid "\"%s\" and all of its tasks will be permanently deleted."
 msgstr "Η ομάδα \"%s\" και όλες οι εργασίες της θα διαγραφούν οριστικά."
 
-#: src/Window.vala:271
+#: src/Window.vala:297
 msgid "Delete Group?"
 msgstr "Διαγραφή ομάδας;"
 
-#: src/Window.vala:282 src/modules/Tasks/ui/task-list-panel.ui:36
-#: src/modules/Tasks/ui/task-list-panel.ui:80 data/ui/shortcuts-dialog.ui:63
+#: src/Window.vala:318 src/modules/Tasks/ui/task-list-panel.ui:28
+#: src/modules/Tasks/ui/task-list-panel.ui:103 data/ui/shortcuts-dialog.ui:86
 msgid "New Task"
 msgstr "Νέα εργασία"
 
-#: src/Window.vala:289 data/ui/shortcuts-dialog.ui:69
+#: src/Window.vala:328 data/ui/shortcuts-dialog.ui:92
 msgid "Edit Task"
 msgstr "Επεξεργασία εργασίας"
 
-#: src/Window.vala:297
+#: src/Window.vala:339 src/Window.vala:381
 #, c-format
 msgid "\"%s\" will be permanently deleted."
 msgstr "Η εργασία \"%s\" θα διαγραφεί οριστικά."
 
-#: src/Window.vala:298
+#: src/Window.vala:340
 msgid "Delete Task?"
 msgstr "Διαγραφή εργασίας;"
 
-#: src/Window.vala:329
-msgid "Group name"
-msgstr "Όνομα ομάδας"
+#: src/Window.vala:352 src/modules/Tasks/ui/task-list-panel.ui:21
+#: data/ui/shortcuts-dialog.ui:63
+#, fuzzy
+msgid "New Subgroup"
+msgstr "Νέα ομάδα"
 
-#: src/Window.vala:348
-msgid "Color"
-msgstr "Χρώμα"
+#: src/Window.vala:365 data/ui/shortcuts-dialog.ui:69
+#, fuzzy
+msgid "Edit Subgroup"
+msgstr "Επεξεργασία ομάδας"
 
-#: src/Window.vala:353 src/Window.vala:426 src/Window.vala:464
-#: src/Window.vala:537
+#: src/Window.vala:382 src/Window.vala:393 src/Window.vala:407
+#, fuzzy
+msgid "Delete Subgroup?"
+msgstr "Διαγραφή ομάδας;"
+
+#: src/Window.vala:391
+#, fuzzy, c-format
+msgid "\"%s\" will be permanently deleted. Its tasks will return to the group."
+msgstr "Η εργασία \"%s\" θα διαγραφεί οριστικά."
+
+#: src/Window.vala:408
+#, fuzzy, c-format
+msgid "\"%s\" will be permanently deleted. Choose where to move its %d tasks."
+msgstr "Η εργασία \"%s\" θα διαγραφεί οριστικά."
+
+#: src/Window.vala:411 src/Window.vala:540 src/Window.vala:619
+#: src/Window.vala:759 src/Window.vala:822 src/Window.vala:902
 msgid "Cancel"
 msgstr "Άκυρο"
 
-#: src/Window.vala:354 src/Window.vala:427
+#: src/Window.vala:412
+msgid "Move and Delete"
+msgstr ""
+
+#: src/Window.vala:432
+#, fuzzy
+msgid "Move tasks to"
+msgstr "Δεν υπάρχουν εργασίες ακόμη"
+
+#: src/Window.vala:448
+#, fuzzy
+msgid "Subgroup deleted."
+msgstr "Δεν επιλέχθηκε ομάδα"
+
+#: src/Window.vala:506
+msgid "Group name"
+msgstr "Όνομα ομάδας"
+
+#: src/Window.vala:525 src/Window.vala:614 src/Window.vala:707
+msgid "Color"
+msgstr "Χρώμα"
+
+#: src/Window.vala:535
+msgid "Move completed tasks to the end"
+msgstr ""
+
+#: src/Window.vala:541 src/Window.vala:620 src/Window.vala:760
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: src/Window.vala:406
+#: src/Window.vala:595
+#, fuzzy
+msgid "Subgroup name"
+msgstr "Όνομα ομάδας"
+
+#: src/Window.vala:675
 msgid "Title"
 msgstr "Τίτλος"
 
-#: src/Window.vala:421 src/modules/Tasks/ui/task-row.ui:55
+#: src/Window.vala:690 src/modules/Tasks/ui/task-row.ui:62
 msgid "Important"
 msgstr "Σημαντικό"
 
-#: src/Window.vala:465 src/modules/Groups/ui/group-row.ui:59
-#: src/modules/Tasks/ui/task-row.ui:101
+#: src/Window.vala:713
+msgid "Very high"
+msgstr ""
+
+#: src/Window.vala:714
+msgid "High"
+msgstr ""
+
+#: src/Window.vala:715
+#, fuzzy
+msgid "Normal"
+msgstr "Κανονικό κείμενο"
+
+#: src/Window.vala:716
+msgid "Low"
+msgstr ""
+
+#: src/Window.vala:717
+msgid "Very low"
+msgstr ""
+
+#: src/Window.vala:722 src/modules/Tasks/ui/task-list-panel.ui:58
+msgid "Priority"
+msgstr ""
+
+#: src/Window.vala:733 src/modules/Tasks/ui/SubgroupSection.vala:159
+#, fuzzy
+msgid "No subgroup"
+msgstr "Νέα ομάδα"
+
+#: src/Window.vala:753
+msgid "Subgroup"
+msgstr ""
+
+#: src/Window.vala:823 src/modules/Groups/ui/group-row.ui:59
+#: src/modules/Tasks/ui/SubgroupSection.vala:228
+#: src/modules/Tasks/ui/task-row.ui:108
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/Window.vala:485 data/ui/shortcuts-dialog.ui:110
+#: src/Window.vala:843 data/ui/shortcuts-dialog.ui:133
 msgid "Export Backup"
 msgstr "Εξαγωγή αντιγράφου ασφαλείας"
 
-#: src/Window.vala:497
+#: src/Window.vala:855
 msgid "Exporting Backup…"
 msgstr "Εξαγωγή αντιγράφου ασφαλείας…"
 
-#: src/Window.vala:504
+#: src/Window.vala:862
 msgid "Backup exported."
 msgstr "Το αντίγραφο ασφαλείας εξήχθη."
 
-#: src/Window.vala:516 data/ui/shortcuts-dialog.ui:116
+#: src/Window.vala:874 data/ui/shortcuts-dialog.ui:139
 msgid "Restore Backup"
 msgstr "Επαναφορά αντιγράφου ασφαλείας"
 
-#: src/Window.vala:533
+#: src/Window.vala:898
 msgid "Restore Backup?"
 msgstr "Επαναφορά αντιγράφου ασφαλείας;"
 
-#: src/Window.vala:535
+#: src/Window.vala:900
 msgid ""
 "All current groups and tasks will be permanently deleted and replaced with "
 "the contents of the backup file."
@@ -116,15 +200,15 @@ msgstr ""
 "Όλες οι τρέχουσες ομάδες και εργασίες θα διαγραφούν οριστικά και θα "
 "αντικατασταθούν με το περιεχόμενο του αρχείου αντιγράφου ασφαλείας."
 
-#: src/Window.vala:538
+#: src/Window.vala:903
 msgid "Delete and Restore"
 msgstr "Διαγραφή και επαναφορά"
 
-#: src/Window.vala:549
+#: src/Window.vala:921
 msgid "Restoring Backup…"
 msgstr "Επαναφορά αντιγράφου ασφαλείας…"
 
-#: src/Window.vala:560
+#: src/Window.vala:932
 msgid "Backup restored."
 msgstr "Το αντίγραφο ασφαλείας επαναφέρθηκε."
 
@@ -157,7 +241,7 @@ msgstr "Φωτεινό"
 msgid "Dark"
 msgstr "Σκούρο"
 
-#: src/modules/Groups/ui/group-sidebar.ui:26 data/ui/shortcuts-dialog.ui:107
+#: src/modules/Groups/ui/group-sidebar.ui:26 data/ui/shortcuts-dialog.ui:130
 msgid "Backup"
 msgstr "Αντίγραφο ασφαλείας"
 
@@ -193,9 +277,26 @@ msgstr "Σύρετε για αναδιάταξη"
 msgid "Group Options"
 msgstr "Επιλογές ομάδας"
 
-#: src/modules/Groups/ui/group-row.ui:50 src/modules/Tasks/ui/task-row.ui:92
+#: src/modules/Groups/ui/group-row.ui:50
+#: src/modules/Tasks/ui/SubgroupSection.vala:220
+#: src/modules/Tasks/ui/task-row.ui:99
 msgid "Edit"
 msgstr "Επεξεργασία"
+
+#: src/modules/Subgroups/validators/SubgroupStoreValidator.vala:29
+#, fuzzy
+msgid "The subgroup name cannot be empty."
+msgstr "Το όνομα της ομάδας δεν μπορεί να είναι κενό."
+
+#: src/modules/Subgroups/validators/SubgroupStoreValidator.vala:31
+#, fuzzy, c-format
+msgid "The subgroup name must be at most %d characters."
+msgstr "Το όνομα της ομάδας πρέπει να έχει το πολύ %d χαρακτήρες."
+
+#: src/modules/Subgroups/validators/SubgroupStoreValidator.vala:32
+#, fuzzy
+msgid "A subgroup with this name already exists."
+msgstr "Υπάρχει ήδη ομάδα με αυτό το όνομα."
 
 #: src/modules/Tasks/validators/TaskStoreValidator.vala:30
 msgid "The task title cannot be empty."
@@ -211,72 +312,131 @@ msgstr "Ο τίτλος της εργασίας πρέπει να έχει το 
 msgid "The description must be at most %d characters."
 msgstr "Η περιγραφή πρέπει να έχει το πολύ %d χαρακτήρες."
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:83
-#: src/modules/Tasks/ui/task-list-panel.ui:6 data/ui/shortcuts-dialog.ui:60
+#: src/modules/Tasks/ui/TaskListPanel.vala:130
+#: src/modules/Tasks/ui/task-list-panel.ui:6 data/ui/shortcuts-dialog.ui:83
 msgid "Tasks"
 msgstr "Εργασίες"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:185
+#: src/modules/Tasks/ui/TaskListPanel.vala:279
 #, c-format
 msgid "Total: %u"
 msgstr "Σύνολο: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:186
+#: src/modules/Tasks/ui/TaskListPanel.vala:280
 #, c-format
 msgid "Pending: %u"
 msgstr "Σε εκκρεμότητα: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:187
+#: src/modules/Tasks/ui/TaskListPanel.vala:281
 #, c-format
 msgid "Completed: %u"
 msgstr "Ολοκληρωμένες: %u"
 
-#: src/modules/Tasks/ui/TaskListPanel.vala:188
+#: src/modules/Tasks/ui/TaskListPanel.vala:282
 #, c-format
 msgid "Important: %u"
 msgstr "Σημαντικές: %u"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:14 data/ui/shortcuts-dialog.ui:81
-msgid "Search Tasks"
-msgstr "Αναζήτηση εργασιών"
-
-#: src/modules/Tasks/ui/task-list-panel.ui:20
-msgid "Filter by status"
-msgstr "Φιλτράρισμα κατά κατάσταση"
-
-#: src/modules/Tasks/ui/task-list-panel.ui:25
-msgid "All"
-msgstr "Όλες"
-
-#: src/modules/Tasks/ui/task-list-panel.ui:26
-msgid "Pending"
-msgstr "Σε εκκρεμότητα"
-
-#: src/modules/Tasks/ui/task-list-panel.ui:27
+#: src/modules/Tasks/ui/TaskRow.vala:155
+#: src/modules/Tasks/ui/task-list-panel.ui:45
 msgid "Completed"
 msgstr "Ολοκληρωμένες"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:50
+#: src/modules/Tasks/ui/TaskRow.vala:157
+#, fuzzy, c-format
+msgid "Completed on %s"
+msgstr "Ολοκληρωμένες: %u"
+
+#: src/modules/Tasks/ui/TaskRow.vala:180
+msgid "Very high priority"
+msgstr ""
+
+#: src/modules/Tasks/ui/TaskRow.vala:186
+msgid "High priority"
+msgstr ""
+
+#: src/modules/Tasks/ui/TaskRow.vala:192
+msgid "Low priority"
+msgstr ""
+
+#: src/modules/Tasks/ui/TaskRow.vala:198
+msgid "Very low priority"
+msgstr ""
+
+#: src/modules/Tasks/ui/TaskRow.vala:204 src/modules/Tasks/ui/task-row.ui:35
+#, fuzzy
+msgid "Normal priority"
+msgstr "Κανονικό κείμενο"
+
+#: src/modules/Tasks/ui/SubgroupSection.vala:55
+#, fuzzy
+msgid "No tasks"
+msgstr "Δεν υπάρχουν εργασίες ακόμη"
+
+#: src/modules/Tasks/ui/SubgroupSection.vala:141
+#, fuzzy
+msgid "Drag to reorder subgroups"
+msgstr "Σύρετε για αναδιάταξη"
+
+#: src/modules/Tasks/ui/SubgroupSection.vala:180
+msgid "New task in this subgroup"
+msgstr ""
+
+#: src/modules/Tasks/ui/SubgroupSection.vala:189
+#, fuzzy
+msgid "Subgroup options"
+msgstr "Επιλογές ομάδας"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:14 data/ui/shortcuts-dialog.ui:104
+msgid "Search Tasks"
+msgstr "Αναζήτηση εργασιών"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:38
+msgid "Filter by status"
+msgstr "Φιλτράρισμα κατά κατάσταση"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:43
+msgid "All"
+msgstr "Όλες"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:44
+msgid "Pending"
+msgstr "Σε εκκρεμότητα"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:53
+#, fuzzy
+msgid "Sort tasks"
+msgstr "Αναζήτηση εργασιών"
+
+#: src/modules/Tasks/ui/task-list-panel.ui:59
+msgid "Creation date"
+msgstr ""
+
+#: src/modules/Tasks/ui/task-list-panel.ui:60
+msgid "Custom"
+msgstr ""
+
+#: src/modules/Tasks/ui/task-list-panel.ui:73
 msgid "Filter tasks by name…"
 msgstr "Φιλτράρισμα εργασιών κατά όνομα…"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:64
+#: src/modules/Tasks/ui/task-list-panel.ui:87
 msgid "No Group Selected"
 msgstr "Δεν επιλέχθηκε ομάδα"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:65
+#: src/modules/Tasks/ui/task-list-panel.ui:88
 msgid "Select a group to see its tasks."
 msgstr "Επιλέξτε μια ομάδα για να δείτε τις εργασίες της."
 
-#: src/modules/Tasks/ui/task-list-panel.ui:76
+#: src/modules/Tasks/ui/task-list-panel.ui:99
 msgid "No Tasks Yet"
 msgstr "Δεν υπάρχουν εργασίες ακόμη"
 
-#: src/modules/Tasks/ui/task-list-panel.ui:77
+#: src/modules/Tasks/ui/task-list-panel.ui:100
 msgid "Add your first task to this group."
 msgstr "Προσθέστε την πρώτη σας εργασία σε αυτή την ομάδα."
 
-#: src/modules/Backup/services/BackupSerializer.vala:57
+#: src/modules/Backup/services/BackupSerializer.vala:73
 msgid "The backup file is not valid."
 msgstr "Το αρχείο αντιγράφου ασφαλείας δεν είναι έγκυρο."
 
@@ -284,11 +444,11 @@ msgstr "Το αρχείο αντιγράφου ασφαλείας δεν είν�
 msgid "Toggle Completed"
 msgstr "Εναλλαγή ολοκλήρωσης"
 
-#: src/modules/Tasks/ui/task-row.ui:44
+#: src/modules/Tasks/ui/task-row.ui:51
 msgid "Show Description"
 msgstr "Εμφάνιση περιγραφής"
 
-#: src/modules/Tasks/ui/task-row.ui:75
+#: src/modules/Tasks/ui/task-row.ui:82
 msgid "Task Options"
 msgstr "Επιλογές εργασίας"
 
@@ -363,72 +523,161 @@ msgid "Daniel Prieto"
 msgstr "Daniel Prieto"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:16
-msgid "Queue is a simple, fast task manager."
-msgstr "Το Queue είναι ένας απλός και γρήγορος διαχειριστής εργασιών."
+msgid "Queue is a fancy and fast task manager."
+msgstr "Το Queue είναι ένας κομψός και γρήγορος διαχειριστής εργασιών."
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:19
 msgid ""
-"Organize your tasks into groups, mark them as done or important, reorder "
-"them with drag and drop, and keep your data safe with built-in backups."
+"Organize your tasks into groups and subgroups, prioritize them, mark them as "
+"completed or important, reorder them using drag-and-drop, and keep your data "
+"safe with built-in backups."
 msgstr ""
-"Οργανώστε τις εργασίες σας σε ομάδες, σημειώστε τις ως ολοκληρωμένες ή "
-"σημαντικές, αλλάξτε τη σειρά τους με μεταφορά και απόθεση και διατηρήστε τα "
-"δεδομένα σας ασφαλή με τα ενσωματωμένα αντίγραφα ασφαλείας."
+"Οργανώστε τις εργασίες σας σε ομάδες και υποομάδες, ορίστε προτεραιότητες, "
+"επισημάνετε τες ως ολοκληρωμένες ή σημαντικές, αναδιατάξτε τες με μεταφορά "
+"και απόθεση και κρατήστε τα δεδομένα σας ασφαλή με τα ενσωματωμένα αντίγραφα "
+"ασφαλείας."
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:23
 msgid "Features:"
 msgstr "Χαρακτηριστικά:"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:25
-msgid "Organize tasks into custom, color-coded groups."
+msgid "Organize tasks into custom, color-coded groups and subgroups."
 msgstr ""
-"Οργανώστε εργασίες σε προσαρμοσμένες, χρωματικά κωδικοποιημένες ομάδες."
+"Οργανώστε τις εργασίες σε προσαρμοσμένες, χρωματικά κωδικοποιημένες ομάδες "
+"και υποομάδες"
 
 #: data/io.github.dprietob.queue.metainfo.xml.in:26
+msgid "Assign priorities to each task."
+msgstr "Ορίστε προτεραιότητες σε κάθε εργασία"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:27
 msgid "Mark tasks as completed or important."
 msgstr "Σημειώστε εργασίες ως ολοκληρωμένες ή σημαντικές."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:27
+#: data/io.github.dprietob.queue.metainfo.xml.in:28
 msgid ""
 "Write rich task descriptions with headings, text styles, colors and lists."
 msgstr ""
 "Γράψτε εμπλουτισμένες περιγραφές εργασιών με επικεφαλίδες, στυλ κειμένου, "
 "χρώματα και λίστες."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:28
+#: data/io.github.dprietob.queue.metainfo.xml.in:29
 msgid "See the date when each task was completed."
 msgstr "Δείτε την ημερομηνία ολοκλήρωσης κάθε εργασίας."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:29
-msgid "Reorder groups and tasks with drag and drop."
-msgstr "Αλλάξτε τη σειρά ομάδων και εργασιών με μεταφορά και απόθεση."
-
 #: data/io.github.dprietob.queue.metainfo.xml.in:30
+msgid ""
+"Reorder groups, subgroups, and tasks using drag and drop or predefined "
+"sorting options."
+msgstr ""
+"Αναδιατάξτε ομάδες, υποομάδες και εργασίες με μεταφορά και απόθεση ή με "
+"προκαθορισμένες επιλογές ταξινόμησης"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:31
 msgid "Export and restore all your data as JSON."
 msgstr "Εξάγετε και επαναφέρετε όλα τα δεδομένα σας σε μορφή JSON."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:31
+#: data/io.github.dprietob.queue.metainfo.xml.in:32
 msgid "Light and dark styles, available in several languages."
 msgstr "Φωτεινό και σκούρο στυλ, διαθέσιμο σε πολλές γλώσσες."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:43
-msgid "Tasks organized by group"
-msgstr "Εργασίες οργανωμένες ανά ομάδα"
+#: data/io.github.dprietob.queue.metainfo.xml.in:44
+msgid "Tasks organized by group and subgroups"
+msgstr "Εργασίες οργανωμένες ανά ομάδα και υποομάδες"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:47
+#: data/io.github.dprietob.queue.metainfo.xml.in:48
+msgid "Tasks organized only by group"
+msgstr "Εργασίες οργανωμένες μόνο ανά ομάδα"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:52
 msgid "Dark style"
 msgstr "Σκούρο στυλ"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:51
+#: data/io.github.dprietob.queue.metainfo.xml.in:56
 msgid "Create and edit tasks with details"
 msgstr "Δημιουργία και επεξεργασία εργασιών με λεπτομέρειες"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:64
+#: data/io.github.dprietob.queue.metainfo.xml.in:69
+msgid "This release brings several improvements and some bug fixes:"
+msgstr ""
+"Αυτή η έκδοση φέρνει αρκετές βελτιώσεις και μερικές διορθώσεις σφαλμάτων:"
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:71
+msgid "Give tasks an optional color, shown as a left border."
+msgstr ""
+"Ορίστε προαιρετικό χρώμα στις εργασίες, το οποίο εμφανίζεται ως αριστερό "
+"περίγραμμα."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:72
+msgid "Set five priority levels with icons and tooltips."
+msgstr "Ορίστε πέντε επίπεδα προτεραιότητας με εικονίδια και συμβουλές."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:73
+msgid "Sort tasks by priority, creation date or manual order."
+msgstr ""
+"Ταξινομήστε τις εργασίες κατά προτεραιότητα, ημερομηνία δημιουργίας ή "
+"χειροκίνητη σειρά."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:74
+msgid "Move completed tasks to the end of each subgroup."
+msgstr "Μετακινήστε τις ολοκληρωμένες εργασίες στο τέλος κάθε υποομάδας."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:75
+msgid "Organize tasks into unlimited subgroups shown as sections."
+msgstr ""
+"Οργανώστε τις εργασίες σε απεριόριστες υποομάδες που εμφανίζονται ως "
+"ενότητες."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:76
+msgid "Drag to reorder subgroups and move tasks between them."
+msgstr ""
+"Σύρετε τις υποομάδες για να τις αναδιατάξετε και μετακινήστε εργασίες μεταξύ "
+"τους."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:77
+msgid "Choose where tasks go when deleting a subgroup."
+msgstr "Επιλέξτε πού πηγαίνουν οι εργασίες κατά τη διαγραφή μιας υποομάδας."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:78
+msgid "Search and status filters now work inside every section."
+msgstr ""
+"Η αναζήτηση και τα φίλτρα κατάστασης λειτουργούν πλέον σε κάθε ενότητα."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:79
+msgid "Keyboard shortcuts have been added."
+msgstr "Προστέθηκαν συντομεύσεις πληκτρολογίου."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:80
+msgid "The reordering indicator has been improved."
+msgstr "Βελτιώθηκε η ένδειξη αναδιάταξης."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:81
+msgid ""
+"Backups include subgroups, colors, priorities and creation dates, and older "
+"backups remain compatible."
+msgstr ""
+"Τα αντίγραφα ασφαλείας περιλαμβάνουν υποομάδες, χρώματα, προτεραιότητες και "
+"ημερομηνίες δημιουργίας, ενώ τα παλαιότερα αντίγραφα παραμένουν συμβατά."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:82
+msgid "Fixed AppStream metadata validation."
+msgstr "Διορθώθηκε η επικύρωση των μεταδεδομένων AppStream."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:83
+msgid ""
+"Fixed an issue that caused the group replacement warning to appear when "
+"importing a backup into an empty group list."
+msgstr ""
+"Διορθώθηκε ένα πρόβλημα που εμφάνιζε την προειδοποίηση αντικατάστασης ομάδας "
+"κατά την εισαγωγή αντιγράφου ασφαλείας σε κενή λίστα ομάδων."
+
+#: data/io.github.dprietob.queue.metainfo.xml.in:89
 msgid "This release brings rich text descriptions and several refinements:"
 msgstr ""
 "Αυτή η έκδοση προσθέτει εμπλουτισμένες περιγραφές και αρκετές βελτιώσεις:"
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:66
+#: data/io.github.dprietob.queue.metainfo.xml.in:91
 msgid ""
 "Format task descriptions with headings, bold, italic, underline, "
 "strikethrough, text color and lists."
@@ -436,25 +685,25 @@ msgstr ""
 "Μορφοποιήστε τις περιγραφές εργασιών με επικεφαλίδες, έντονα, πλάγια, "
 "υπογράμμιση, διακριτή διαγραφή, χρώμα κειμένου και λίστες."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:67
+#: data/io.github.dprietob.queue.metainfo.xml.in:92
 msgid "See the completion date of finished tasks."
 msgstr "Δείτε την ημερομηνία ολοκλήρωσης των τελειωμένων εργασιών."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:68
+#: data/io.github.dprietob.queue.metainfo.xml.in:93
 msgid "Edit and delete tasks and groups from a per-item menu."
 msgstr ""
 "Επεξεργαστείτε και διαγράψτε εργασίες και ομάδες από μενού ανά στοιχείο."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:69
+#: data/io.github.dprietob.queue.metainfo.xml.in:94
 msgid "The task list now uses the full width of the window."
 msgstr "Η λίστα εργασιών χρησιμοποιεί τώρα όλο το πλάτος του παραθύρου."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:70
+#: data/io.github.dprietob.queue.metainfo.xml.in:95
 msgid "Task descriptions can now hold much longer text."
 msgstr ""
 "Οι περιγραφές εργασιών μπορούν τώρα να περιέχουν πολύ μεγαλύτερο κείμενο."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:71
+#: data/io.github.dprietob.queue.metainfo.xml.in:96
 msgid ""
 "Added Polish, Russian, Korean, Norwegian, Swedish, Hindi and Greek "
 "translations."
@@ -462,7 +711,7 @@ msgstr ""
 "Προστέθηκαν μεταφράσεις στα πολωνικά, ρωσικά, κορεατικά, νορβηγικά, "
 "σουηδικά, χίντι και ελληνικά."
 
-#: data/io.github.dprietob.queue.metainfo.xml.in:77
+#: data/io.github.dprietob.queue.metainfo.xml.in:102
 msgid "Initial release."
 msgstr "Αρχική έκδοση."
 
@@ -489,21 +738,31 @@ msgstr "Νέα ομάδα"
 msgid "Previous Group"
 msgstr "Νέα ομάδα"
 
+#: data/ui/shortcuts-dialog.ui:60
+#, fuzzy
+msgid "Subgroups"
+msgstr "Ομάδες"
+
 #: data/ui/shortcuts-dialog.ui:75
+#, fuzzy
+msgid "Delete Subgroup"
+msgstr "Διαγραφή ομάδας;"
+
+#: data/ui/shortcuts-dialog.ui:98
 #, fuzzy
 msgid "Delete Task"
 msgstr "Διαγραφή εργασίας;"
 
-#: data/ui/shortcuts-dialog.ui:87
+#: data/ui/shortcuts-dialog.ui:110
 #, fuzzy
 msgid "Show All Tasks"
 msgstr "Αναζήτηση εργασιών"
 
-#: data/ui/shortcuts-dialog.ui:93
+#: data/ui/shortcuts-dialog.ui:116
 msgid "Show Pending Tasks"
 msgstr ""
 
-#: data/ui/shortcuts-dialog.ui:99
+#: data/ui/shortcuts-dialog.ui:122
 #, fuzzy
 msgid "Show Completed Tasks"
 msgstr "Ολοκληρωμένες"
