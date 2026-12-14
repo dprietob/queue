@@ -143,7 +143,7 @@
     <child>
       <object class="GtkScrolledWindow">
         <property name="hscrollbar-policy">never</property>
-        <property name="min-content-height">280</property>
+        <property name="min-content-height">150</property>
         <property name="vexpand">true</property>
         <style>
           <class name="card"/>
