@@ -59,13 +59,13 @@ namespace Queue.Tasks {
             content_box.get_parent().add_css_class("task-color-border");
 
             task.notify["done"].connect(on_task_done_changed);
-            task.notify["completed_at"].connect(refresh_completed);
+            task.notify["completed-at"].connect(refresh_completed);
             task.notify["title"].connect(refresh_title);
             task.notify["description"].connect(refresh_description);
             task.notify["important"].connect(on_task_important_changed);
             task.notify["priority"].connect(on_task_priority_changed);
             task.notify["color"].connect(refresh_color);
-            task.notify["subgroup_id"].connect(on_task_subgroup_changed);
+            task.notify["subgroup-id"].connect(on_task_subgroup_changed);
 
             check_button.toggled.connect(() => {
                 if (check_button.active != task.done) {
