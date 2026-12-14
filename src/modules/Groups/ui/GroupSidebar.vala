@@ -26,14 +26,7 @@ namespace Queue.Groups {
             this.controller = controller;
             groups = controller.groups;
 
-            var display = Gdk.Display.get_default();
-            if (display != null) {
-                // add_provider_for_display is the recommended way to register
-                // global CSS; GTK keeps it supported despite GtkStyleContext
-                // being otherwise deprecated, so this warning is expected.
-                Gtk.StyleContext.add_provider_for_display(
-                    display, color_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
-            }
+            section_provider_setup();
 
             list_box.bind_model(groups, build_row);
             groups.items_changed.connect(() => refresh_colors());
@@ -101,6 +94,17 @@ namespace Queue.Groups {
             return null;
         }
 
+        private static void set_drop_css_classes(GroupRow row, double y)
+        {
+            if (y < row.get_height() / 2) {
+                row.add_css_class("upper-drop");
+                row.remove_css_class("lower-drop");
+            } else {
+                row.add_css_class("lower-drop");
+                row.remove_css_class("upper-drop");
+            }
+        }
+
         private Gtk.Widget build_row(Object item)
         {
             var group = (Group) item;
@@ -141,6 +145,22 @@ namespace Queue.Groups {
                 }
                 return true;
             });
+
+            target.enter.connect((drop, x, y) => {
+                set_drop_css_classes(row, y);
+                return Gdk.DragAction.MOVE;
+            });
+
+            target.motion.connect((drop, x, y) => {
+                set_drop_css_classes(row, y);
+                return Gdk.DragAction.MOVE;
+            });
+
+            target.leave.connect(() => {
+                row.remove_css_class("upper-drop");
+                row.remove_css_class("lower-drop");
+            });
+
             row.add_controller(target);
         }
 
@@ -172,38 +192,35 @@ namespace Queue.Groups {
                         .printf(selector, group.color));
                     stylesheet.append("%s:selected { box-shadow: inset 0 0 0 3px shade(%s, 0.7); }\n"
                         .printf(selector, group.color));
-                } else {
-                    stylesheet.append("%s:selected { box-shadow: inset 0 0 0 3px shade(@view_bg_color, 0.5); }\n"
-                        .printf(selector));
                 }
             }
 
-            // We also apply styling for drag-and-drop reordering of tasks.
-
-            // First, we cancel the default styling from this line:
-            // https://gitlab.gnome.org/GNOME/gtk/-/blob/55fde92174e23c1abe287e4d8879f47f9d6b14cc/gtk/theme/Default/_common.scss#L4391
-
-            stylesheet.append("""
-                .upper-drop, .lower-drop {
-                  box-shadow: none;
-                }
-            """);
-
-            // We play we margins to show indicators of where dragged tasks are
-            // going to land. We define CSS rules here and we apply classes to
-            // task rows in the drag-and-drop handlers.
-
-            stylesheet.append("""
-                .upper-drop:not(.drag-source) {
-                  border-top: solid 2px var(--accent-bg-color);
-                }
-
-                .lower-drop:not(.drag-source) {
-                  border-bottom: solid 2px var(--accent-bg-color);
-                }
-            """);
-
             color_provider.load_from_string(stylesheet.str);
+        }
+
+        private void section_provider_setup()
+        {
+            var display = Gdk.Display.get_default();
+            if (display == null) {
+                return;
+            }
+
+            color_provider.load_from_string(
+                """
+                .upper-drop, .lower-drop {
+                    box-shadow: none;
+                }
+
+                .upper-drop:not(.drag-source) {
+                    border-top: solid 2px var(--accent-bg-color);
+                }
+  
+                .lower-drop:not(.drag-source) {
+                    border-bottom: solid 2px var(--accent-bg-color);
+                }
+            """);
+            Gtk.StyleContext.add_provider_for_display(
+                display, color_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         }
     }
 }

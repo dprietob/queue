@@ -254,7 +254,7 @@ namespace Queue {
             sidebar.edit_requested.connect(on_edit_group);
             sidebar.delete_requested.connect(on_delete_group);
 
-            panel.create_requested.connect(() => on_create_task(Subgroup.NO_SUBGROUP));
+            panel.create_requested.connect(() => on_create_task(default_task_subgroup_id()));
             panel.create_subgroup_task_requested.connect(on_create_task);
             panel.edit_requested.connect(on_edit_task);
             panel.delete_requested.connect(on_delete_task);
@@ -301,6 +301,16 @@ namespace Queue {
                     panel.show_empty();
                 }
             });
+        }
+
+        // When the group already has subgroups, new tasks go to the first one
+        // so they are visible immediately; otherwise they belong to the group.
+        private int default_task_subgroup_id()
+        {
+            if (subgroup_controller.count() == 0) {
+                return Subgroup.NO_SUBGROUP;
+            }
+            return ((Subgroup) subgroup_controller.subgroups.get_item(0)).id;
         }
 
         private void on_create_task(int subgroup_id = Subgroup.NO_SUBGROUP)
@@ -692,6 +702,13 @@ namespace Queue {
 
             int[] subgroup_ids = {};
             var subgroup_names = new Gtk.StringList(null);
+            // Keep a task that belongs to the group itself (for example after
+            // importing a backup) from being reassigned just by editing it.
+            if (initial_subgroup_id == Subgroup.NO_SUBGROUP
+                && subgroup_controller.subgroups.get_n_items() > 0) {
+                subgroup_names.append(_("No subgroup"));
+                subgroup_ids += Subgroup.NO_SUBGROUP;
+            }
             for (uint index = 0; index < subgroup_controller.subgroups.get_n_items(); index++) {
                 var subgroup = (Subgroup) subgroup_controller.subgroups.get_item(index);
                 subgroup_names.append(subgroup.name);

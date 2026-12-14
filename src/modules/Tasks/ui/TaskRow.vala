@@ -54,8 +54,9 @@ namespace Queue.Tasks {
             refresh_color();
             important_icon.visible = task.important;
 
-            content_box.get_style_context().add_provider(
+            content_box.get_parent().get_style_context().add_provider(
                 color_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+            content_box.get_parent().add_css_class("task-color-border");
 
             task.notify["done"].connect(on_task_done_changed);
             task.notify["completed_at"].connect(refresh_completed);
@@ -189,13 +190,13 @@ namespace Queue.Tasks {
             case Task.PRIORITY_LOW:
                 priority_icon.icon_name = "go-down-symbolic";
                 priority_icon.tooltip_text = _("Low priority");
-                priority_icon.add_css_class("dim-label");
+                priority_icon.add_css_class("low-priority");
                 break;
 
             case Task.PRIORITY_VERY_LOW:
                 priority_icon.icon_name = "go-bottom-symbolic";
                 priority_icon.tooltip_text = _("Very low priority");
-                priority_icon.add_css_class("dim-label");
+                priority_icon.add_css_class("very-low-priority");
                 break;
 
             default:
@@ -208,15 +209,12 @@ namespace Queue.Tasks {
 
         private void refresh_color()
         {
-            if (task.color == "") {
-                content_box.remove_css_class("task-color-border");
-                color_provider.load_from_string(".task-color-border { }");
-                return;
-            }
+            color_provider.load_from_string(".task-color-border { border-left: 3px solid transparent; }");
 
-            content_box.add_css_class("task-color-border");
-            color_provider.load_from_string(
-                ".task-color-border { border-left: 3px solid %s; }".printf(task.color));
+            if (task.color != "") {
+                color_provider.load_from_string(
+                    ".task-color-border { border-left: 3px solid %s; }".printf(task.color));
+            }
         }
     }
 }

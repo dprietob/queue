@@ -96,6 +96,7 @@ namespace Queue.Tasks {
             controller.tasks.items_changed.connect(() => {
                 refresh();
                 update_reorder_enabled();
+                schedule_section_check();
             });
             subgroup_controller.subgroups.items_changed.connect(() => {
                 if (group_selected) {
@@ -288,6 +289,7 @@ namespace Queue.Tasks {
                 // Filtering or sorting can remove this row, so update the
                 // sections after the current row signal has finished.
                 Idle.add(() => {
+                    ensure_sections();
                     update_metrics();
                     refresh_filters();
                     refresh_sorts();
@@ -481,6 +483,35 @@ namespace Queue.Tasks {
             }
         }
 
+        // Rebuilds the sections if a task moved in or out of the group itself.
+        // That section only exists while the group has tasks without subgroup.
+        private void schedule_section_check()
+        {
+            Idle.add(() => {
+                ensure_sections();
+                return Source.REMOVE;
+            });
+        }
+
+        private void ensure_sections()
+        {
+            if (!group_selected) {
+                return;
+            }
+
+            var expected = 1;
+            if (subgroup_controller.count() > 0) {
+                expected = (int) subgroup_controller.count();
+                if (controller.count_tasks_in_subgroup(Subgroup.NO_SUBGROUP) > 0) {
+                    expected++;
+                }
+            }
+
+            if (sections.length != expected) {
+                rebuild_sections();
+            }
+        }
+
         private void rebuild_sections()
         {
             while (sections_box.get_first_child() != null) {
@@ -594,6 +625,26 @@ namespace Queue.Tasks {
 
                 .subgroup-color-dot {
                   border-radius: 9999px;
+                }
+
+                .low-priority { 
+                    color: #b164ff; 
+                }
+
+                .very-low-priority { 
+                    color: #5e94ff; 
+                }
+
+                .upper-drop, .lower-drop {
+                    box-shadow: none;
+                }
+
+                .upper-drop:not(.drag-source) {
+                    border-top: solid 2px var(--accent-bg-color);
+                }
+  
+                .lower-drop:not(.drag-source) {
+                    border-bottom: solid 2px var(--accent-bg-color);
                 }
             """);
             Gtk.StyleContext.add_provider_for_display(
